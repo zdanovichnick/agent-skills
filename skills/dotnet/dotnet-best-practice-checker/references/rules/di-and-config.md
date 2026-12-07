@@ -1,5 +1,6 @@
 # Dependency injection and configuration
 
+<a id="di-1"></a>
 ## DI-1 · `BuildServiceProvider()` during registration
 
 **Severity:** Medium
@@ -14,6 +15,7 @@
 
 **Fix:** register the dependency with a factory (`services.AddSingleton<T>(sp => ...)`) or use the options pattern with `IOptions<T>` / `PostConfigure`. If you need a service while configuring another, resolve it inside the factory delegate.
 
+<a id="di-2"></a>
 ## DI-2 · Service locator inside application classes
 
 **Severity:** Medium
@@ -31,6 +33,7 @@
 
 **Fix:** take the dependency in the constructor. If a singleton needs a scoped service, inject `IServiceScopeFactory` and create a scope per operation.
 
+<a id="di-3"></a>
 ## DI-3 · Scope or build validation switched off
 
 **Severity:** Medium when set unconditionally. Low when it applies only to one non-production environment you can see.
@@ -44,14 +47,15 @@
 
 **Fix:** delete the override. If it was added to silence an error, the error is the finding: fix the lifetime mismatch (usually a singleton holding a scoped service such as a `DbContext`).
 
-## CFG-1 · Secret committed in config or code
+<a id="cfg-1"></a>
+## CFG-1 · Credential in config or key files
 
 **Severity:** High for a value that looks real. Low for a local-development value that is plainly a placeholder.
 
 - Find `appsettings*.json`: `(?i)"[^"]*(password|pwd|secret|api_?key|access_?key|private_?key|token)[^"]*"\s*:\s*"[^"]{4,}"`
-- Find `appsettings*.json`, `*.config`, `*.env`, `.env*`, `docker-compose*.yml`, `*.cs`: `(?i)(password|pwd)\s*=\s*[^;"'\s]{3,}`
-- Find `*.cs`, `*.json`, `*.yml`: `AKIA[0-9A-Z]{16}`
-- Find `*.cs`, `*.json`, `*.pem`, `*.key`: `-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----`
+- Find `appsettings*.json`, `*.config`, `*.env`, `.env*`, `docker-compose*.yml` by filename only: `(?i)(password|pwd)\s*=\s*[^;"'\s]{3,}`
+- Find `*.json`, `*.yml`, `*.yaml` by filename only: `AKIA[0-9A-Z]{16}`
+- Find `*.json`, `*.pem`, `*.key` by filename only: `-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----`
 
 **Confirm:** read the value but never repeat it. Treat as a finding when the value is non-empty and not obviously a placeholder.
 
@@ -60,6 +64,8 @@
 - `Integrated Security=true` or `Authentication=Active Directory ...` connection strings without a password.
 - Test fixtures with obviously fake values inside a test project.
 
-**Report:** key name, file, line, and "value present, redacted". If the file is tracked by git (`git ls-files <path>` shows it, when Bash is available), say so; a secret in a tracked file is in the history even after deletion.
+Use filename-only search for every pattern. Review C# credential literals under SEC-1.
 
-**Fix:** move the value out of the repo. Use user secrets (`dotnet user-secrets`) for local development and environment variables or a secret store in deployed environments. Rotate the credential, because it is in the history. Keep the config key with an empty value or a pointer so the shape of the settings is still documented.
+**Report:** key name, file, line, and "value present, redacted". Distinguish a tracked file from a credential confirmed present in committed history. Tracking alone does not establish that the current value was committed.
+
+**Fix:** move the value into user secrets for local development or a managed secret provider for production. Rotate a credential that may have been exposed. Keep the config key with a placeholder or provider reference so the setting stays documented.

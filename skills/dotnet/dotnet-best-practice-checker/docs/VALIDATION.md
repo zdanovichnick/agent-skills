@@ -1,5 +1,16 @@
 # Validation
 
+<a id="version-120"></a>
+## Version 1.2.0
+
+The [search fixture](../examples/scanner-smoke.cs) contains a Task result, a domain `Result` property, a wrapped cancellation signature, discarded async work, a filtered catch with a block comment, and guarded and suppressed null paths.
+
+From the repository root, run `python -m unittest discover -s tests -p test_dotnet_best_practice_checker.py -v`. The check exercises the documented expressions with ripgrep on the fixture, then expands it to two directories and more than 30 source files to exercise the large search path. The index check validates rule IDs and links. Open the fixture by itself for a manual self-test of the confirmation step. The domain property and guarded input are comparison cases that should not be reported as faults.
+
+These checks cover package structure and candidate discovery. They do not measure an agent's finding accuracy, reproduce an Agensi delivery session, or estimate false-positive rates in production projects. The historical results below belong to the earlier 30-rule edition.
+
+## Historical 1.0.0 validation
+
 Only checks that were executed are marked PASS. Everything else is listed under "Not tested".
 
 **Environment:** Windows 11, Claude Code 2.1.301, .NET SDK 10.0.402 (8.0.425 also installed), model `sonnet` for the agent runs. Date: 2026-10-17.

@@ -2,6 +2,7 @@
 
 Low-severity rules with a mechanical fix. They are not a substitute for profiling.
 
+<a id="perf-1"></a>
 ## PERF-1 · `JsonSerializerOptions` created per call
 
 **Severity:** Low. Medium on a hot path.
@@ -14,6 +15,7 @@ Low-severity rules with a mechanical fix. They are not a substitute for profilin
 
 **Fix:** a `private static readonly JsonSerializerOptions Options = new() { ... };` and reuse it, or source-generated `JsonSerializerContext`.
 
+<a id="perf-2"></a>
 ## PERF-2 · `Count() > 0` and `Any()` on a collection that knows its length
 
 **Severity:** Low
@@ -31,6 +33,7 @@ Low-severity rules with a mechanical fix. They are not a substitute for profilin
 
 **Fix:** the replacement named above. When the result is both counted and iterated, materialize once.
 
+<a id="perf-3"></a>
 ## PERF-3 · Case-insensitive compare through `ToLower()` / `ToUpper()`
 
 **Severity:** Low
@@ -43,3 +46,14 @@ Low-severity rules with a mechanical fix. They are not a substitute for profilin
 **Not a finding, and do not "fix" it:** a call inside an expression tree that EF Core or another LINQ provider translates to SQL (`db.Customers.Where(c => c.Name.ToLower().Contains(term))`). Rewriting it with `StringComparison` may not translate and can throw at runtime. Check the provider's translation before changing it. Report such a hit as "left as is: inside a translated query".
 
 **Fix:** `string.Equals(a, b, StringComparison.OrdinalIgnoreCase)` and `value.Contains(x, StringComparison.OrdinalIgnoreCase)`.
+
+<a id="perf-4"></a>
+## PERF-4 · Repeated string allocations in a busy path
+
+**Severity:** Low. Opt-in performance rule.
+
+- Find `*.cs`: `\.Substring\s*\(|\b\w+\s*\+=\s*(\$?"|\w+)`
+
+**Confirm:** look for string accumulation inside a loop, or a slice passed to an API that accepts a span. Establish repeated execution from code or existing profiling evidence. Exclude bounded, cold-path string work and receivers whose API still requires `string`.
+
+**Fix:** use a builder for repeated concatenation or pass `AsSpan` to a compatible API where the span lifetime is valid. Report possible allocation savings without claiming measured improvements. [CA1846](https://learn.microsoft.com/en-us/dotnet/fundamentals/code-analysis/quality-rules/ca1846)

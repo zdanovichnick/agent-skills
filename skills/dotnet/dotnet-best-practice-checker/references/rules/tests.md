@@ -2,6 +2,7 @@
 
 Open this file when the solution contains a test project (`Microsoft.NET.Test.Sdk` in a `.csproj`). Apply it to test projects only.
 
+<a id="test-1"></a>
 ## TEST-1 · EF in-memory provider used as a database fake
 
 **Severity:** Medium
@@ -14,6 +15,7 @@ Open this file when the solution contains a test project (`Microsoft.NET.Test.Sd
 
 **Fix:** the same documentation names SQLite (in-memory mode) as the better fake. A real database engine started per test run (for example in a container) removes the divergence entirely; that second point is this skill's advice, not the documentation's.
 
+<a id="test-2"></a>
 ## TEST-2 · Real-time waits in tests
 
 **Severity:** Low. Medium when the wait is more than a second or sits in a loop.

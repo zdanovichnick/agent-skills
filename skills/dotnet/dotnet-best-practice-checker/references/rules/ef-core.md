@@ -2,6 +2,7 @@
 
 Open this file only when the solution references `Microsoft.EntityFrameworkCore*` or has a `DbContext`.
 
+<a id="ef-1"></a>
 ## EF-1 · Raw SQL built by interpolation or concatenation
 
 **Severity:** High
@@ -23,6 +24,7 @@ Open this file only when the solution references `Microsoft.EntityFrameworkCore*
 
 **Fix:** use `FromSql`/`ExecuteSql` with an interpolated string, or `FromSqlRaw` with a constant string plus `SqlParameter`s. For dynamic identifiers, map the input to a fixed allow-list before it touches the SQL.
 
+<a id="ef-2"></a>
 ## EF-2 · Database query inside a loop (N+1)
 
 **Severity:** High when the loop runs over a request-sized or unbounded collection. Medium when the collection is a fixed small constant.
@@ -38,6 +40,7 @@ Open this file only when the solution references `Microsoft.EntityFrameworkCore*
 
 **Fix:** fetch once (`Where(o => ids.Contains(o.Id))`, a join, or `Include`/`ThenInclude`), then loop over the in-memory result. Move `SaveChangesAsync` after the loop.
 
+<a id="ef-3"></a>
 ## EF-3 · Materialize first, filter after
 
 **Severity:** Medium. High when the table is large.
@@ -51,6 +54,7 @@ Open this file only when the solution references `Microsoft.EntityFrameworkCore*
 
 **Fix:** move the predicate before `ToListAsync()`. If a function cannot be translated, filter in the database first and apply the rest in memory.
 
+<a id="ef-4"></a>
 ## EF-4 · Read-only queries tracked
 
 **Severity:** Low
@@ -64,3 +68,36 @@ Open this file only when the solution references `Microsoft.EntityFrameworkCore*
 **Not a finding:** a query whose results are modified and saved in the same unit of work. A projection with `Select` into a non-entity type, which is not tracked anyway.
 
 **Fix:** add `AsNoTracking()` to read-only queries, or set the default tracking behaviour to `NoTracking` on the context and use `AsTracking()` where you update.
+
+<a id="ef-5"></a>
+## EF-5 · Sibling collection includes multiply rows
+
+**Severity:** Medium. Opt-in performance rule.
+
+- Find `*.cs`: `\b(Include|ThenInclude|AsSplitQuery|AsSingleQuery|UseQuerySplittingBehavior)\s*\(`
+
+**Confirm:** inspect the full query and effective splitting behavior. Two sibling collection includes may multiply rows. Nested includes, scalar navigations, existing projections and configured split behavior need separate judgment. Estimate impact from query shape and known data volume, and label it likely if query measurements are unavailable.
+
+**Fix:** project what the caller needs or evaluate `AsSplitQuery()` after considering extra round trips and snapshot consistency. On EF Core versions before 10, split queries with pagination require fully unique ordering. [Single and split queries](https://learn.microsoft.com/en-us/ef/core/querying/single-split-queries)
+
+<a id="ef-6"></a>
+## EF-6 · Uniform bulk change loads and tracks entities unnecessarily
+
+**Severity:** Low. Opt-in performance rule.
+
+- Find `*.cs`: `\b(RemoveRange|UpdateRange|SaveChangesAsync|ExecuteUpdateAsync|ExecuteDeleteAsync)\s*\(`
+
+**Confirm:** establish that many rows receive the same database-side update or deletion and that the provider and EF version support translation. Preserve filters and concurrency checks. Exclude workflows that rely on tracked entities, domain events, `SaveChanges` interceptors, or per-row business logic.
+
+**Fix:** evaluate `ExecuteUpdateAsync` or `ExecuteDeleteAsync` with the appropriate scoped predicate and transaction boundaries. They take effect immediately, bypass EF tracking, and need explicit concurrency predicates where required. [EF Core bulk operations](https://learn.microsoft.com/en-us/ef/core/saving/execute-insert-update-delete)
+
+<a id="ef-7"></a>
+## EF-7 · Global filter disabled without equivalent scoping
+
+**Severity:** High if a tenant or access boundary can be crossed. Medium for inconsistent soft-delete behavior.
+
+- Find `*.cs`: `\b(IgnoreQueryFilters|HasQueryFilter)\s*\(`
+
+**Confirm:** identify which filters are disabled and follow the query until execution. Verify an equivalent tenant or access predicate, or a separately authorized administrative operation. Check EF version before assuming a call can disable named filters selectively.
+
+**Fix:** retain the access filter, add equivalent explicit scoping, or disable only the intended named filter on versions that support it. [Global query filters](https://learn.microsoft.com/en-us/ef/core/querying/filters)

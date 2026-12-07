@@ -1,5 +1,6 @@
 # Logging
 
+<a id="log-1"></a>
 ## LOG-1 · Interpolated or concatenated log message template
 
 **Severity:** Medium
@@ -17,6 +18,7 @@
 
 **Fix:** a constant template with PascalCase placeholders and the values as arguments (analyzer CA1727: use PascalCase for named placeholders). For hot paths, `LoggerMessage` source-generated delegates avoid boxing and template parsing (analyzer CA1848: use the LoggerMessage delegates); report that only for code that logs in a tight loop or per request at high volume, and skip it elsewhere.
 
+<a id="log-2"></a>
 ## LOG-2 · Sensitive value passed to a logger
 
 **Severity:** High when a credential, token or full connection string is logged. Medium for personal data (email, phone, full name, address).
@@ -33,3 +35,14 @@
 **Report:** the location and the argument name. Never print the value, even if it appears in a literal.
 
 **Fix:** log an identifier instead of the secret (user id, token id, last four characters), or drop the argument. If a whole request or settings object is logged, log only the fields needed.
+
+<a id="log-3"></a>
+## LOG-3 · Unbounded labels or unstable event identities
+
+**Severity:** Medium when there is a concrete operational, cost, or alerting impact.
+
+- Find `*.cs`: `\b(BeginScope|LoggerMessage|EventId|LogInformation|LogWarning)\b`
+
+**Confirm:** check how the sink indexes or promotes the property. A request ID is often useful on a log event but costly as a metric label or indexed grouping key. For an event ID, establish an existing alert, dashboard, or documented convention that relies on stable identities. Mere absence of `EventId` is not a finding.
+
+**Fix:** keep high-cardinality values as event context when needed, keep aggregation labels bounded, and use stable event IDs on paths where consumers depend on them. Redact sensitive identifiers under LOG-2.

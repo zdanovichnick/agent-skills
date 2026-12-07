@@ -39,7 +39,7 @@ dotnet build <solution> -p:AnalysisMode=All --no-incremental -nologo -v q
 | PERF-2 | CA1827, CA1829, CA1860, CA1851 |
 | PERF-3 | CA1862 |
 
-Copy the warning text exactly as the compiler printed it. Do not add an analyzer ID that is not in this table.
+Record the exact command, exit result, and the filtered warning IDs and count. Preserve diagnostic wording where useful, with credential values and private path details redacted. Do not report mapped warnings as confirmed without reviewing their code context.
 
 ## What a hit means, and what silence means
 
@@ -52,4 +52,11 @@ Copy the warning text exactly as the compiler printed it. Do not add an analyzer
 
 ## Report line
 
-In the report header, say: "Analyzer pass: `dotnet build` with `AnalysisMode=All`, filtered to the IDs named in the rule files."
+Keep .NET CLI style diagnostics separate from analyzers. With approval, run `dotnet format style <solution-or-project> --verify-no-changes --no-restore` against an already restored workspace. Read the scoped `.editorconfig`. If prerequisites are missing, report the pass as skipped. Use the diagnostics as style evidence rather than elevating them to reliability or security findings. [dotnet format](https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-format)
+
+| Analyzer outcome | How to report it |
+| --- | --- |
+| Warning with matching source evidence | Cite the ID and location with the corresponding rule. |
+| Warning covered by a rule exclusion | Record it under excluded candidates. |
+| No matching warning | Continue the source review. Filters, rule settings, full-solution scope, and analyzer limitations can prevent a warning. |
+| Compiler or restore errors | Record the exact command and failure. Review relevant source manually. |

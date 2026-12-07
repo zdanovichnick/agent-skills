@@ -1,61 +1,60 @@
 # Report template
 
-Write the report in this order. Keep each finding to six lines or fewer. Do not add sections.
+Use these sections in order. Keep each finding concise and link to its rule when the report can resolve the link. Otherwise include the rule file and ID.
 
-````markdown
-# .NET best-practice report: <solution or folder name>
+## Scope and method
 
-**Scanned:** <date>, <N> projects (<web/app/library/test counts>), <target frameworks>.
-**Rules run:** <N> of 30. **Not checked:** <list with the reason, or "none">.
-**Method:** <what you actually did: "Grep Find lines plus reading each hit in context", or "read all N source files", plus the CFG-1 searches>. <If the analyzer pass ran: "Analyzer pass: `dotnet build` with `AnalysisMode=All`, filtered to the IDs named in the rule files.">
+List the scan date, project paths and target frameworks, selected review profile, and whether the review used searches or read every applicable file. Give counts for all applicable rules with `complete`, `sampled`, or `not checked` coverage. When a CLI pass ran, include the exact command, exit result, filtered analyzer IDs and distinct warning count. Trim duplicated warnings and redact sensitive literals or paths before quoting output.
 
 ## Summary
 
-| Severity | Findings |
-|---|---|
-| High | <n> |
-| Medium | <n> |
-| Low | <n> |
+| Severity | Confirmed | Likely |
+| --- | --- | --- |
+| High | 0 | 0 |
+| Medium | 0 | 0 |
+| Low | 0 | 0 |
+| Unclassified | 0 | 0 |
 
-<Two sentences at most: what dominates the list and what to fix first.>
+List up to five recommended fixes in priority order with their rule IDs. Use the counts of reported findings after grouping equivalent instances. State where incomplete coverage limits the summary.
 
 ## Findings
 
-### High
-
-**<RULE-ID> · <title>** · `path/File.cs:42` · <Confirmed | Likely>
-`<the one or two lines of code, secrets replaced by ***>`
-Why: <one sentence tied to this code>.
-Fix: <one sentence, or a three-line diff>.
-
-<repeat; group several hits of the same rule under one heading with a `path:line` list when the fix is identical>
-
-### Medium
-...
-
-### Low
-...
+Group findings by severity and order them by impact within each group. Each finding needs a rule ID and short title, repo-relative `file:line`, `Confirmed` or `Likely`, redacted evidence, why it applies, and a concrete fix. For a Likely finding, name the missing fact that could resolve it. Add analyzer IDs or advisory URLs only when they support that finding. A match without contextual evidence stays a candidate.
 
 ## Checked and clean
 
-<Rule IDs that ran and produced no surviving findings, comma separated.>
+List only rules that completed with no surviving findings.
 
-## Not checked
+## Coverage limits
 
-<Rule IDs that did not run, one line each with the reason: "PRJ-4: no network", "net48 projects: separate lifecycle", and so on.>
+Name rules that were skipped or sampled, with reasons. For a sampled rule state the number of distinct candidates, the number reviewed and left unreviewed, and affected projects or call shapes. Include unavailable build or advisory data and inapplicable profiles.
 
-## Hits dropped as not findings
+## Excluded candidates
 
-<Count, plus up to five one-line examples with the clause that excluded them. This shows the scan was read, not just matched.>
-````
+Give the count and up to five representative examples with the exclusions that explain them. Skip this section if there were none.
 
-## Rules for filling it in
+## JSON appendix on request
 
-- **Confirmed** means you read the code and it matches the rule with no "Not a finding" clause applying. **Likely** means the code matches but something you could not see decides it; say what in the `Why` line.
-- Order findings inside a severity by how much damage the issue can do, then by file.
-- Group repeats: one heading, a list of `path:line`, one shared fix. Never list the same fix forty times.
-- Write the rule ID exactly as the index spells it. Never add a suffix (`HTTP-2b`, `CFG-1b`). When one rule has hits at different severities, repeat the same ID under each severity heading; the summary table counts headings.
-- Fill the Summary table last, by counting the finding headings under each severity.
-- If a rule matched more than 25 lines and you read only some, say so in the finding: "10 reviewed, N more matches of the same pattern not reviewed".
-- Copy analyzer and package-advisory text exactly as the tool printed it. Do not rate or paraphrase an advisory.
-- End the chat reply with the report path if you were asked to save it, or with one line offering to fix the High findings first. Do not apply any fix before the user says so.
+Use the same grouped findings, ordering, totals and coverage as the Markdown report. Use JSON `null` for unknown line or optional command; never put raw logs or credential values in JSON.
+
+```json
+{
+  "schema_version": 1,
+  "summary": {"confirmed": 1, "likely": 0},
+  "findings": [
+    {
+      "rule_id": "ASYNC-2",
+      "severity": "high",
+      "confidence": "confirmed",
+      "locations": [{"path": "src/Orders.cs", "line": 42}],
+      "evidence": "Reads Result on a Task before awaiting it.",
+      "fix": "Await the Task and propagate async to the caller.",
+      "analyzer_ids": []
+    }
+  ],
+  "coverage": [
+    {"rule_id": "ASYNC-2", "status": "complete", "candidates": 1, "reviewed": 1, "reason": null},
+    {"rule_id": "PRJ-4", "status": "not_checked", "candidates": null, "reviewed": null, "reason": "Audit was not run."}
+  ]
+}
+```
