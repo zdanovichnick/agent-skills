@@ -102,6 +102,10 @@
               "pack"
             ],
             "default": "skill"
+          },
+          "source_url": {
+            "type": "string",
+            "pattern": "^https://github\\.com/[A-Za-z0-9-]+/[A-Za-z0-9_.-]+/?$"
           }
         },
         "dependentRequired": {
@@ -148,6 +152,11 @@
                     "required": [
                       "marketplace_url"
                     ]
+                  },
+                  {
+                    "required": [
+                      "source_url"
+                    ]
                   }
                 ]
               }
@@ -162,6 +171,11 @@
                 {
                   "required": [
                     "marketplace_url"
+                  ]
+                },
+                {
+                  "required": [
+                    "source_url"
                   ]
                 }
               ]
@@ -190,6 +204,25 @@
                 "license": {
                   "const": "Proprietary"
                 }
+              }
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "source_url"
+              ]
+            },
+            "then": {
+              "properties": {
+                "tier": {
+                  "const": "free"
+                }
+              },
+              "not": {
+                "required": [
+                  "path"
+                ]
               }
             }
           }

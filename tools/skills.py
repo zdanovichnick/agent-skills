@@ -197,8 +197,12 @@ def update_readme(root, entries, check):
         name = cell(entry['name'])
         if entry.get('format') == 'pack':
             name += ' (pack)'
-        if link := entry.get('path') or entry.get('marketplace_url') or entry.get('preview'):
+        link = entry.get('path') or entry.get('source_url') or entry.get('marketplace_url') or entry.get('preview')
+        if link:
             name = f'[{name}]({link})'
+        marketplace_url = entry.get('marketplace_url')
+        if marketplace_url and marketplace_url != link:
+            name += f' ([Agensi]({marketplace_url}))'
         status = f"v{entry['version']}" if 'version' in entry else entry['status'].capitalize()
         table.append(f"| {name} | {entry['tier'].title()} | {status} | {cell(entry['summary'])} |")
     if not entries:

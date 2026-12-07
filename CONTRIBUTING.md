@@ -3,10 +3,12 @@
 ## Add or update a skill
 
 1. Copy [`templates/skill`](templates/skill) to `skills/<category>/<skill-id>/`. Use lowercase letters, digits, and single hyphens for category and ID. Set the frontmatter name to the folder name and describe when the skill should be used.
-2. Add the applicable `LICENSE` and use `license: LICENSE` or the corresponding license name in `SKILL.md`. For a free skill, copy the repository's MIT license. For a commercial skill, add the approved customer terms to its folder.
+2. Add the applicable `LICENSE` and use `license: LICENSE` or the corresponding license name in `SKILL.md`. For an MIT-licensed skill, include its MIT license. For a commercial skill, add the approved customer terms to its folder.
 3. Add an `available` entry in [`catalog.json`](catalog.json) with the ID, display name, category, summary, tier, version, license, relative path, and explicit `files` list. `SKILL.md` and `LICENSE` are required in every ZIP. List only files intended for distribution. Put runtime references, scripts, or assets in the corresponding folders and link to them from `SKILL.md`.
 4. Update the skill's `CHANGELOG.md` and keep `metadata.version` in `SKILL.md` aligned with the catalog. Each skill uses its own `MAJOR.MINOR.PATCH` version.
 5. Run `python tools/skills.py catalog` to refresh the README and run the local checks from the README before committing.
+
+For a free skill maintained in its own GitHub repository, use `source_url` and omit the local path.
 
 For a planned item, add display metadata and `status: planned`. Public Pro items may link to a sanitized preview under `previews/` and a verified Agensi listing when available. Pro source belongs in the private repo. See [`catalog.schema.json`](catalog.schema.json) for field rules.
 

@@ -55,7 +55,8 @@
         "references/rules/project-hygiene.md",
         "references/rules/tests.md",
         "references/support-policy.md"
-      ]
+      ],
+      "marketplace_url": "https://www.agensi.io/skills/net-best-practice-checker"
     },
     {
       "id": "dotnet-architecture-review",
@@ -184,6 +185,168 @@
         "skills/vertical-slice/SKILL.md"
       ],
       "format": "pack"
+    },
+    {
+      "id": "agensi-skill-preflight",
+      "name": "Agensi Skill Preflight",
+      "category": "tooling",
+      "summary": "Review skill packages for delivery constraints, broken references, and portability.",
+      "tier": "free",
+      "status": "available",
+      "version": "0.1.0",
+      "license": "MIT",
+      "path": "skills/tooling/agensi-skill-preflight",
+      "files": [
+        "LICENSE",
+        "SKILL.md",
+        "references/agensi-requirements.md"
+      ],
+      "marketplace_url": "https://www.agensi.io/skills/agensi-skill-preflight"
+    },
+    {
+      "id": "dotnet-api-contract-guard",
+      "name": ".NET API Contract Guard",
+      "category": "dotnet",
+      "summary": "Review ASP.NET Core contract changes against existing clients and OpenAPI documents.",
+      "tier": "free",
+      "status": "available",
+      "version": "0.1.0",
+      "license": "MIT",
+      "path": "skills/dotnet/dotnet-api-contract-guard",
+      "files": [
+        "LICENSE",
+        "SKILL.md",
+        "assets/compatibility-report.md",
+        "references/compatibility-checks.md"
+      ],
+      "marketplace_url": "https://www.agensi.io/skills/net-api-contract-guard"
+    },
+    {
+      "id": "dotnet-auth-regression-guard",
+      "name": ".NET Auth Regression Guard",
+      "category": "dotnet",
+      "summary": "Check ASP.NET Core authentication and authorization changes for access regressions.",
+      "tier": "free",
+      "status": "available",
+      "version": "0.1.0",
+      "license": "MIT",
+      "path": "skills/dotnet/dotnet-auth-regression-guard",
+      "files": [
+        "LICENSE",
+        "SKILL.md",
+        "assets/access-matrix.md",
+        "references/review-checks.md",
+        "references/test-patterns.md"
+      ],
+      "marketplace_url": "https://www.agensi.io/skills/net-auth-regression-guard"
+    },
+    {
+      "id": "dotnet-ef-query-detective",
+      "name": ".NET EF Core Query Detective",
+      "category": "dotnet",
+      "summary": "Investigate slow EF Core queries and propose fixes backed by evidence.",
+      "tier": "free",
+      "status": "available",
+      "version": "0.1.0",
+      "license": "MIT",
+      "path": "skills/dotnet/dotnet-ef-query-detective",
+      "files": [
+        "LICENSE",
+        "SKILL.md"
+      ],
+      "marketplace_url": "https://www.agensi.io/skills/net-ef-core-query-detective"
+    },
+    {
+      "id": "dotnet-license-exit",
+      "name": ".NET License Exit Planner",
+      "category": "dotnet",
+      "summary": "Identify .NET dependency licensing changes and plan a version pin or migration.",
+      "tier": "free",
+      "status": "available",
+      "version": "0.1.0",
+      "license": "MIT",
+      "path": "skills/dotnet/dotnet-license-exit",
+      "files": [
+        "LICENSE",
+        "SKILL.md",
+        "docs/VALIDATION.md",
+        "references/equivalence-gate.md",
+        "references/exit-options.md",
+        "references/license-watchlist.md",
+        "references/recipe-automapper.md",
+        "references/recipe-fluentassertions.md",
+        "references/recipe-mediatr.md",
+        "references/report-template.md",
+        "references/survey-and-inventory.md"
+      ],
+      "marketplace_url": "https://www.agensi.io/skills/net-license-exit-planner"
+    },
+    {
+      "id": "dotnet-roslyn-analyzer-rollout",
+      "name": ".NET Roslyn Analyzer Rollout",
+      "category": "dotnet",
+      "summary": "Roll out Roslyn analyzers in stages and triage the warnings.",
+      "tier": "free",
+      "status": "available",
+      "version": "0.1.0",
+      "license": "MIT",
+      "path": "skills/dotnet/dotnet-roslyn-analyzer-rollout",
+      "files": [
+        "LICENSE",
+        "SKILL.md",
+        "docs/VALIDATION.md",
+        "references/analysis-mode.md",
+        "references/analyzer-ids.md",
+        "references/build-and-capture.md",
+        "references/editorconfig-severities.md",
+        "references/report-template.md",
+        "references/triage.md"
+      ],
+      "marketplace_url": "https://www.agensi.io/skills/net-roslyn-analyzer-rollout"
+    },
+    {
+      "id": "dotnet-upgrade-planner",
+      "name": ".NET Upgrade Planner",
+      "category": "dotnet",
+      "summary": "Plan a .NET framework upgrade using current breaking changes and regression tests.",
+      "tier": "free",
+      "status": "available",
+      "version": "0.1.0",
+      "license": "MIT",
+      "path": "skills/dotnet/dotnet-upgrade-planner",
+      "files": [
+        "LICENSE",
+        "SKILL.md",
+        "docs/VALIDATION.md",
+        "references/breaking-change-sources.md",
+        "references/build-and-test-gate.md",
+        "references/package-version-diff.md",
+        "references/report-template.md",
+        "references/support-policy-check.md",
+        "references/survey-and-scope.md",
+        "references/usage-triage.md"
+      ],
+      "marketplace_url": "https://www.agensi.io/skills/net-upgrade-planner"
+    },
+    {
+      "id": "dotnet-pilot",
+      "name": "DotnetPilot .NET Architecture & Code Review",
+      "category": "dotnet",
+      "summary": "Review .NET architecture, EF Core migrations, and dependency injection with optional Roslyn tooling.",
+      "tier": "free",
+      "status": "available",
+      "source_url": "https://github.com/zdanovichnick/dotnet-pilot",
+      "marketplace_url": "https://www.agensi.io/skills/dotnet-pilot-net-architecture-code-review"
+    },
+    {
+      "id": "skill-miner",
+      "name": "Skill Miner for AI Coding Agents",
+      "category": "tooling",
+      "summary": "Find recurring corrections in your coding-agent transcripts and propose reusable skills and rules.",
+      "tier": "free",
+      "status": "available",
+      "source_url": "https://github.com/zdanovichnick/skill-miner",
+      "marketplace_url": "https://www.agensi.io/skills/skill-miner-for-ai-coding-agents"
     }
   ]
 }

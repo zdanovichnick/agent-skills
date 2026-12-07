@@ -154,6 +154,18 @@ class SkillsTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'unsupported package entry'):
             self.load('public')
 
+    def test_canonical_github_repository_link_has_no_local_package(self):
+        self.catalog['skills'].append({
+            'id': 'example', 'name': 'Example', 'category': 'fixtures',
+            'summary': 'Maintained in its own repository.', 'tier': 'free', 'status': 'available',
+            'source_url': 'https://github.com/example/project',
+        })
+        entries = self.load('public')
+        self.assertNotIn('path', entries['example'])
+        self.write('README.md', '<!-- catalog:start -->\n<!-- catalog:end -->\n')
+        skills.update_readme(self.root, entries, check=False)
+        self.assertIn('[Example](https://github.com/example/project)',
+                      (self.root / 'README.md').read_text(encoding='utf-8'))
 
 if __name__ == '__main__':
     unittest.main()

@@ -8,18 +8,27 @@ Free Agent Skills for software engineering, plus previews of planned commercial 
 
 | Skill | Tier | Status | Summary |
 | --- | --- | --- | --- |
+| [Agensi Skill Preflight](skills/tooling/agensi-skill-preflight) ([Agensi](https://www.agensi.io/skills/agensi-skill-preflight)) | Free | v0.1.0 | Review skill packages for delivery constraints, broken references, and portability. |
 | [Architecture Decision Record Generator](skills/architecture/architecture-decision-record-generator) | Free | v0.1.0 | Draft a Markdown ADR from a decision, its alternatives, and its trade-offs. |
+| [.NET API Contract Guard](skills/dotnet/dotnet-api-contract-guard) ([Agensi](https://www.agensi.io/skills/net-api-contract-guard)) | Free | v0.1.0 | Review ASP.NET Core contract changes against existing clients and OpenAPI documents. |
 | [.NET Architecture and Security Review (pack)](packs/dotnet/dotnet-architecture-review) | Free | v3.7.0 | Review a .NET solution for layering, dependency injection, and API security issues. |
-| [.NET Best Practice Checker](skills/dotnet/dotnet-best-practice-checker) | Free | v1.0.0 | Review a C# solution against 30 named code-quality rules and produce a severity-ranked report. |
+| [.NET Auth Regression Guard](skills/dotnet/dotnet-auth-regression-guard) ([Agensi](https://www.agensi.io/skills/net-auth-regression-guard)) | Free | v0.1.0 | Check ASP.NET Core authentication and authorization changes for access regressions. |
+| [.NET Best Practice Checker](skills/dotnet/dotnet-best-practice-checker) ([Agensi](https://www.agensi.io/skills/net-best-practice-checker)) | Free | v1.0.0 | Review a C# solution against 30 named code-quality rules and produce a severity-ranked report. |
 | [EF Core Migration Safety (pack)](packs/dotnet/dotnet-ef-migration-safety) | Free | v3.7.0 | Create or review EF Core migrations and check generated operations for data loss. |
+| [.NET EF Core Query Detective](skills/dotnet/dotnet-ef-query-detective) ([Agensi](https://www.agensi.io/skills/net-ef-core-query-detective)) | Free | v0.1.0 | Investigate slow EF Core queries and propose fixes backed by evidence. |
+| [.NET License Exit Planner](skills/dotnet/dotnet-license-exit) ([Agensi](https://www.agensi.io/skills/net-license-exit-planner)) | Free | v0.1.0 | Identify .NET dependency licensing changes and plan a version pin or migration. |
+| [DotnetPilot .NET Architecture & Code Review](https://github.com/zdanovichnick/dotnet-pilot) ([Agensi](https://www.agensi.io/skills/dotnet-pilot-net-architecture-code-review)) | Free | Available | Review .NET architecture, EF Core migrations, and dependency injection with optional Roslyn tooling. |
+| [.NET Roslyn Analyzer Rollout](skills/dotnet/dotnet-roslyn-analyzer-rollout) ([Agensi](https://www.agensi.io/skills/net-roslyn-analyzer-rollout)) | Free | v0.1.0 | Roll out Roslyn analyzers in stages and triage the warnings. |
 | [.NET TDD (pack)](packs/dotnet/dotnet-tdd) | Free | v3.7.0 | Build .NET features test-first with xUnit, WebApplicationFactory, Testcontainers, and NSubstitute. |
+| [.NET Upgrade Planner](skills/dotnet/dotnet-upgrade-planner) ([Agensi](https://www.agensi.io/skills/net-upgrade-planner)) | Free | v0.1.0 | Plan a .NET framework upgrade using current breaking changes and regression tests. |
+| [Skill Miner for AI Coding Agents](https://github.com/zdanovichnick/skill-miner) ([Agensi](https://www.agensi.io/skills/skill-miner-for-ai-coding-agents)) | Free | Available | Find recurring corrections in your coding-agent transcripts and propose reusable skills and rules. |
 | [AWS Cloud Cost Optimization Auditor](previews/aws-cost-optimization-auditor.md) | Pro | Planned | Review AWS cost exports and infrastructure context to prioritize savings opportunities. |
 
 <!-- catalog:end -->
 
 Copy the full folder of an available free skill to your agent's skills directory or download its ZIP from [GitHub Releases](https://github.com/zdanovichnick/agent-skills/releases) after a release is tagged. For a DotnetPilot pack, follow its linked installation guide. Folder locations depend on the host. The [Agent Skills specification](https://agentskills.io/specification) describes the format.
 
-[DotnetPilot](https://github.com/zdanovichnick/dotnet-pilot) is the companion project for .NET tooling, Roslyn, and MCP.
+The [Agensi creator profile](https://www.agensi.io/creators/nick-zdanovych) lists the marketplace editions. DotnetPilot and Skill Miner are maintained in their linked GitHub repositories. Versions here refer to the GitHub packages.
 
 ## Develop a skill
 
@@ -33,4 +42,4 @@ python -m unittest discover -s tests
 python tools/skills.py package --all
 ```
 
-Free skills and repository tooling are available under the [MIT license](LICENSE).
+Repository tooling and the local free skills are available under the [MIT license](LICENSE).
