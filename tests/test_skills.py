@@ -117,6 +117,43 @@ class SkillsTests(unittest.TestCase):
         skills.update_readme(self.root, entries, check=True)
         self.assertIn('| Free | v1.2.3 |', (self.root / 'README.md').read_text())
 
+    def add_pack(self):
+        entry = self.add_skill()
+        original = self.root / entry['path']
+        entry['format'] = 'pack'
+        entry['path'] = 'packs/fixtures/fixture-skill'
+        target = self.root / entry['path']
+        target.parent.mkdir(parents=True)
+        original.rename(target)
+        self.write(f"{entry['path']}/skills/supporting-skill/SKILL.md",
+                   '---\nname: supporting-skill\ndescription: Support fixture work.\n---\nCheck the fixture.\n')
+        self.write(f"{entry['path']}/commands/check.md", 'Check the fixture.')
+        entry['files'].extend(['skills/supporting-skill/SKILL.md', 'commands/check.md'])
+        return entry
+
+    def test_pack_includes_nested_skill_and_command(self):
+        self.add_pack()
+        pack = self.load('public')['fixture-skill']
+        archive = skills.package_skill(self.root, pack, self.root / 'dist')
+        with ZipFile(archive) as bundle:
+            self.assertIn('fixture-skill/skills/supporting-skill/SKILL.md', bundle.namelist())
+            self.assertIn('fixture-skill/commands/check.md', bundle.namelist())
+            self.assertIsNone(bundle.testzip())
+
+    def test_pack_rejects_unlisted_skill_entrypoint(self):
+        entry = self.add_pack()
+        self.write(f"{entry['path']}/skills/unlisted/SKILL.md", '# Unlisted skill')
+        with self.assertRaisesRegex(ValueError, 'Uncataloged SKILL.md'):
+            self.load('public')
+
+    def test_standalone_rejects_nested_skill(self):
+        entry = self.add_skill()
+        path = 'skills/supporting-skill/SKILL.md'
+        self.write(f"{entry['path']}/{path}", '# Supporting skill')
+        entry['files'].append(path)
+        with self.assertRaisesRegex(ValueError, 'unsupported package entry'):
+            self.load('public')
+
 
 if __name__ == '__main__':
     unittest.main()

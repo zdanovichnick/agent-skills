@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "roslyn": {
+      "command": "dnp-roslyn",
+      "args": ["--solution", "${workspaceFolder}/YourApp.slnx"]
+    }
+  }
+}

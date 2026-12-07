@@ -10,6 +10,15 @@
 
 For a planned item, add display metadata and `status: planned`. Public Pro items may link to a sanitized preview under `previews/` and a verified Agensi listing when available. Pro source belongs in the private repo. See [`catalog.schema.json`](catalog.schema.json) for field rules.
 
+## Add a pack
+
+Use `packs/<category>/<id>/` and set `format` to `pack` in the catalog.
+The root `SKILL.md` describes the pack. Place supporting skills under
+`skills/<skill-id>/` inside the pack and list each delivered file in its
+catalog entry. Use the pack's own installation guide for host-specific setup.
+The package uses the root version and license. Commands, configuration,
+documentation, knowledge files, and scoped agents can travel with a pack.
+
 ## Verify behavior
 
 Add realistic prompts and expected Markdown headings to `tests/scenarios.json` inside the skill. Run each prompt with the skill installed in a supported host. Save each response as `<scenario-id>.md` in a separate directory, then run:

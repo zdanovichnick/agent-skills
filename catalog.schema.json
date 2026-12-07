@@ -76,7 +76,7 @@
           },
           "path": {
             "type": "string",
-            "pattern": "^skills/[^/]+/[^/]+$"
+            "pattern": "^(?:skills|packs)/[^/]+/[^/]+$"
           },
           "files": {
             "type": "array",
@@ -95,6 +95,13 @@
           "marketplace_url": {
             "type": "string",
             "pattern": "^https://(?:www\\.)?agensi\\.io/skills/[a-zA-Z0-9-]+/?$"
+          },
+          "format": {
+            "enum": [
+              "skill",
+              "pack"
+            ],
+            "default": "skill"
           }
         },
         "dependentRequired": {
@@ -104,6 +111,9 @@
             "files"
           ],
           "files": [
+            "path"
+          ],
+          "format": [
             "path"
           ]
         },

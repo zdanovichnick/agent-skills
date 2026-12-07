@@ -17,7 +17,8 @@ CATALOG_START = '<!-- catalog:start -->'
 CATALOG_END = '<!-- catalog:end -->'
 REQUIRED_FILES = {'SKILL.md', 'LICENSE'}
 PACKAGE_DOCS = REQUIRED_FILES | {'README.md', 'CHANGELOG.md'}
-PACKAGE_DIRS = {'assets', 'examples', 'references', 'scripts', 'agents'}
+PACKAGE_DIRS = {'assets', 'examples', 'references', 'scripts', 'agents', 'docs'}
+PACK_DIRS = {'commands', 'config', 'knowledge', 'skills'}
 LICENSE_NAMES = {'MIT': {'MIT', 'LICENSE'}, 'Proprietary': {'Proprietary', 'LICENSE'}}
 
 
@@ -72,37 +73,62 @@ def load_scenarios(path):
     return scenarios
 
 
+def validate_entrypoint(path, expected_name):
+    fields = load_frontmatter(path)
+    if fields.get('name') != expected_name:
+        raise ValueError(f'{path}: name must match the skill folder')
+    description = fields.get('description')
+    if not isinstance(description, str) or not description.strip() or len(description) > 1024:
+        raise ValueError(f'{path}: description must have 1–1024 characters')
+    if 'compatibility' in fields:
+        compatibility = fields['compatibility']
+        if not isinstance(compatibility, str) or not compatibility.strip() or len(compatibility) > 500:
+            raise ValueError(f'{path}: compatibility must have 1–500 characters')
+    return fields
+
+
 def validate_skill(root, entry):
     path, files = entry['path'], entry['files']
-    if path != f"skills/{entry['category']}/{entry['id']}":
-        raise ValueError(f'{path}: expected skills/<category>/<id>')
+    is_pack = entry.get('format') == 'pack'
+    parent = 'packs' if is_pack else 'skills'
+    if path != f"{parent}/{entry['category']}/{entry['id']}":
+        raise ValueError(f'{path}: expected {parent}/<category>/<id>')
     if not REQUIRED_FILES <= set(files):
         raise ValueError(f'{path}: package requires SKILL.md and LICENSE')
     if len(set(name.casefold() for name in files)) != len(files):
         raise ValueError(f'{path}: package paths must be unique on case-insensitive filesystems')
 
+    resource_dirs = PACKAGE_DIRS | PACK_DIRS if is_pack else PACKAGE_DIRS
+    nested = set()
+    support_folders = set()
     for name in files:
         parts = name.split('/')
-        is_resource = len(parts) > 1 and parts[0] in PACKAGE_DIRS and parts[-1].lower() != 'skill.md'
-        if name not in PACKAGE_DOCS and not is_resource:
+        is_entrypoint = parts[-1].casefold() == 'skill.md'
+        is_nested = is_pack and len(parts) == 3 and parts[0] == 'skills' and parts[2] == 'SKILL.md'
+        is_resource = len(parts) > 1 and parts[0] in resource_dirs and not is_entrypoint
+        if name not in PACKAGE_DOCS and not (is_resource or is_nested):
             raise ValueError(f'{path}: unsupported package entry {name}')
         if {'tests', '__pycache__', 'node_modules', 'site-packages'}.intersection(
             part.lower() for part in parts
         ):
             raise ValueError(f'{path}: development files cannot be packaged: {name}')
-        checked_file(root, f'{path}/{name}')
+        file = checked_file(root, f'{path}/{name}')
+        if parts[0] == 'skills':
+            support_folders.add(parts[1])
+        if is_nested:
+            nested_name = parts[1]
+            if (
+                not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', nested_name)
+                or len(nested_name) > 64 or nested_name == entry['id']
+            ):
+                raise ValueError(f'{file}: invalid or duplicate supporting skill name')
+            validate_entrypoint(file, nested_name)
+            nested.add(nested_name)
+    if is_pack and (not nested or support_folders != nested):
+        raise ValueError(f'{path}: each supporting skill folder requires an allowlisted SKILL.md')
 
     skill_file = root / path / 'SKILL.md'
-    fields = load_frontmatter(skill_file)
-    if fields.get('name') != entry['id']:
-        raise ValueError(f'{skill_file}: name must match the catalog id and folder')
-    description = fields.get('description')
-    if not isinstance(description, str) or not description.strip() or len(description) > 1024:
-        raise ValueError(f'{skill_file}: description must have 1–1024 characters')
-    if 'compatibility' in fields:
-        compatibility = fields['compatibility']
-        if not isinstance(compatibility, str) or not compatibility.strip() or len(compatibility) > 500:
-            raise ValueError(f'{skill_file}: compatibility must have 1–500 characters')
+    fields = validate_entrypoint(skill_file, entry['id'])
     metadata = fields.get('metadata')
     if not isinstance(metadata, dict) or metadata.get('version') != entry['version']:
         raise ValueError(f'{skill_file}: metadata.version must match catalog version as a string')
@@ -139,11 +165,13 @@ def load_catalog(root, edition=None):
             checked_file(root, entry['preview'])
         if 'path' in entry:
             validate_skill(root, entry)
-            source_files.add(f"{entry['path']}/SKILL.md")
+            source_files.update(f"{entry['path']}/{name}" for name in entry['files']
+                                if PurePosixPath(name).name == 'SKILL.md')
 
     discovered = {
         path.relative_to(root).as_posix()
-        for path in (root / 'skills').rglob('*')
+        for parent in ('skills', 'packs')
+        for path in (root / parent).rglob('*')
         if path.name.casefold() == 'skill.md' and (path.is_file() or path.is_symlink())
     }
     if extras := sorted(discovered - source_files):
@@ -167,6 +195,8 @@ def update_readme(root, entries, check):
     table = ['| Skill | Tier | Status | Summary |', '| --- | --- | --- | --- |']
     for entry in sorted(entries.values(), key=lambda skill: (skill['status'] != 'available', skill['id'])):
         name = cell(entry['name'])
+        if entry.get('format') == 'pack':
+            name += ' (pack)'
         if link := entry.get('path') or entry.get('marketplace_url') or entry.get('preview'):
             name = f'[{name}]({link})'
         status = f"v{entry['version']}" if 'version' in entry else entry['status'].capitalize()
