@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "edition": "public",
+  "skills": [
+    {
+      "id": "architecture-decision-record-generator",
+      "name": "Architecture Decision Record Generator",
+      "category": "architecture",
+      "summary": "Draft a Markdown ADR from a decision, its alternatives, and its trade-offs.",
+      "tier": "free",
+      "status": "available",
+      "version": "0.1.0",
+      "license": "MIT",
+      "path": "skills/architecture/architecture-decision-record-generator",
+      "files": [
+        "SKILL.md",
+        "LICENSE",
+        "CHANGELOG.md",
+        "assets/adr-template.md"
+      ]
+    },
+    {
+      "id": "dotnet-best-practice-checker",
+      "name": ".NET Best Practice Checker",
+      "category": "dotnet",
+      "summary": "A catalog entry for a standalone .NET code and architecture review skill.",
+      "tier": "free",
+      "status": "planned"
+    },
+    {
+      "id": "aws-cost-optimization-auditor",
+      "name": "AWS Cloud Cost Optimization Auditor",
+      "category": "aws",
+      "tier": "pro",
+      "status": "planned",
+      "summary": "Review AWS cost exports and infrastructure context to prioritize savings opportunities.",
+      "preview": "previews/aws-cost-optimization-auditor.md"
+    }
+  ]
+}

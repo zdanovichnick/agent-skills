@@ -1,0 +1,248 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Agent Skills catalog",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "edition",
+    "skills"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "edition": {
+      "enum": [
+        "public",
+        "private"
+      ]
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "category",
+          "summary",
+          "tier",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+            "maxLength": 64
+          },
+          "category": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+            "maxLength": 64
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "tier": {
+            "enum": [
+              "free",
+              "pro"
+            ]
+          },
+          "status": {
+            "enum": [
+              "available",
+              "planned"
+            ]
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)$"
+          },
+          "license": {
+            "enum": [
+              "MIT",
+              "Proprietary"
+            ]
+          },
+          "path": {
+            "type": "string",
+            "pattern": "^skills/[^/]+/[^/]+$"
+          },
+          "files": {
+            "type": "array",
+            "uniqueItems": true,
+            "minItems": 2,
+            "maxItems": 1000,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "preview": {
+            "type": "string",
+            "pattern": "^previews/[a-z0-9-]+\\.md$"
+          },
+          "marketplace_url": {
+            "type": "string",
+            "pattern": "^https://(?:www\\.)?agensi\\.io/skills/[a-zA-Z0-9-]+/?$"
+          }
+        },
+        "dependentRequired": {
+          "path": [
+            "version",
+            "license",
+            "files"
+          ],
+          "files": [
+            "path"
+          ]
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "planned"
+                }
+              }
+            },
+            "then": {
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "path"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "version"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "license"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "marketplace_url"
+                    ]
+                  }
+                ]
+              }
+            },
+            "else": {
+              "anyOf": [
+                {
+                  "required": [
+                    "path"
+                  ]
+                },
+                {
+                  "required": [
+                    "marketplace_url"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "tier": {
+                  "const": "free"
+                }
+              },
+              "required": [
+                "license"
+              ]
+            },
+            "then": {
+              "properties": {
+                "license": {
+                  "const": "MIT"
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "license": {
+                  "const": "Proprietary"
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "edition": {
+            "const": "public"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "skills": {
+            "items": {
+              "if": {
+                "properties": {
+                  "tier": {
+                    "const": "pro"
+                  }
+                }
+              },
+              "then": {
+                "not": {
+                  "required": [
+                    "path"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "skills": {
+            "items": {
+              "properties": {
+                "tier": {
+                  "const": "pro"
+                }
+              },
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "available"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "path"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

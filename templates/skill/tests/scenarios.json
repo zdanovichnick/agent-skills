@@ -1,0 +1,7 @@
+[
+  {
+    "id": "basic-request",
+    "prompt": "Replace this with a realistic user request.",
+    "required_headings": ["Expected heading"]
+  }
+]

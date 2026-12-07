@@ -1,0 +1,14 @@
+[
+  {
+    "id": "database-decision-pending",
+    "prompt": "Draft an ADR comparing SQLite and PostgreSQL for a prototype. We have not selected a database and do not have production traffic estimates.",
+    "required_headings": [
+      "Status",
+      "Context",
+      "Options considered",
+      "Decision",
+      "Consequences",
+      "Open questions"
+    ]
+  }
+]
