@@ -352,6 +352,25 @@
       "status": "available",
       "source_url": "https://github.com/zdanovichnick/skill-miner",
       "marketplace_url": "https://www.agensi.io/skills/skill-miner-for-ai-coding-agents"
+    },
+    {
+      "id": "ai-ui-design-doctor",
+      "name": "AI UI Design Doctor",
+      "category": "design",
+      "summary": "Find out why your website looks AI-generated. Get a transparent UI score when evidence permits, prioritized fixes and code examples without changing your app.",
+      "tier": "free",
+      "status": "available",
+      "version": "1.0.0",
+      "license": "MIT",
+      "path": "skills/design/ai-ui-design-doctor",
+      "files": [
+        "LICENSE",
+        "SKILL.md",
+        "assets/report.md",
+        "references/clinic.md",
+        "references/scoring.md",
+        "scripts/score.py"
+      ]
     }
   ]
 }

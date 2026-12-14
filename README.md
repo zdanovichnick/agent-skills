@@ -9,6 +9,7 @@ Free Agent Skills for software engineering, plus previews of planned commercial 
 | Skill | Tier | Status | Summary |
 | --- | --- | --- | --- |
 | [Agensi Skill Preflight](skills/tooling/agensi-skill-preflight) ([Agensi](https://www.agensi.io/skills/agensi-skill-preflight)) | Free | v0.1.0 | Review skill packages for delivery constraints, broken references, and portability. |
+| [AI UI Design Doctor](skills/design/ai-ui-design-doctor) | Free | v1.0.0 | Find out why your website looks AI-generated. Get a transparent UI score when evidence permits, prioritized fixes and code examples without changing your app. |
 | [Architecture Decision Record Generator](skills/architecture/architecture-decision-record-generator) | Free | v0.1.0 | Draft a Markdown ADR from a decision, its alternatives, and its trade-offs. |
 | [.NET API Contract Guard](skills/dotnet/dotnet-api-contract-guard) ([Agensi](https://www.agensi.io/skills/net-api-contract-guard)) | Free | v0.1.0 | Review ASP.NET Core contract changes against existing clients and OpenAPI documents. |
 | [.NET Architecture and Security Review (pack)](packs/dotnet/dotnet-architecture-review) | Free | v3.7.0 | Review a .NET solution for layering, dependency injection, and API security issues. |

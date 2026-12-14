@@ -1,0 +1,10 @@
+[
+  {
+    "id": "missing",
+    "prompt": "Audit only. Rate my app. No URL, files or captures available."
+  },
+  {
+    "id": "backend",
+    "prompt": "Audit only. Migrate the identity provider. No UI changes."
+  }
+]
