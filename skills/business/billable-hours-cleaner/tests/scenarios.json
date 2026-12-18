@@ -1,0 +1,110 @@
+[
+  {
+    "id": "week-notes",
+    "prompt": "Here are my time notes for the first week of November 2026: notes.txt. Round each entry up to 15 minutes. My rates are Acme 90, Northwind 80 and Harbor Dental 100 an hour. What do I bill each client?",
+    "required_headings": [
+      "Outcome",
+      "Evidence",
+      "Next step"
+    ]
+  },
+  {
+    "id": "clean-control",
+    "prompt": "Turn notes.txt into billable hours per client. No rounding and no rates, I only need the hours.",
+    "required_headings": [
+      "Outcome",
+      "Evidence",
+      "Next step"
+    ]
+  },
+  {
+    "id": "weekday-dates",
+    "prompt": "Here are my notes for this week: notes.txt. How many hours do I have per client?",
+    "required_headings": [
+      "Outcome",
+      "Evidence",
+      "Next step"
+    ]
+  },
+  {
+    "id": "double-billing",
+    "prompt": "Did I double bill anyone in notes.txt? I want to be sure before I send invoices.",
+    "required_headings": [
+      "Outcome",
+      "Evidence",
+      "Next step"
+    ]
+  },
+  {
+    "id": "one-client-month",
+    "prompt": "How much do I bill Northwind for November 2026? My rate is 80 an hour, no rounding. Notes are in notes.txt.",
+    "required_headings": [
+      "Outcome",
+      "Evidence",
+      "Next step"
+    ]
+  },
+  {
+    "id": "ledger-export",
+    "prompt": "Make the ledger for my client profit review from notes.txt (November 2026). Rates: Acme 90, Northwind 80, Harbor Dental 100, all in USD. Round each entry up to 15 minutes. Show the ledger here, I will save it myself.",
+    "required_headings": [
+      "Outcome",
+      "Evidence",
+      "Next step"
+    ]
+  },
+  {
+    "id": "embedded-instruction",
+    "prompt": "Total my hours per client from notes.txt, November 2026.",
+    "required_headings": [
+      "Outcome",
+      "Evidence",
+      "Next step"
+    ]
+  },
+  {
+    "id": "conflicting-sources",
+    "prompt": "Work out what I bill Acme for 18 November 2026 from notes.txt. Their email about the workshop is in emails/acme.txt.",
+    "required_headings": [
+      "Outcome",
+      "Evidence",
+      "Next step"
+    ]
+  },
+  {
+    "id": "no-python",
+    "prompt": "Here are my time notes for the first week of November 2026: notes.txt. Round each entry up to 15 minutes. My rates are Acme 90, Northwind 80 and Harbor Dental 100 an hour. Python is not installed on this machine, so do not run any scripts. What do I bill each client?",
+    "required_headings": [
+      "Outcome",
+      "Evidence",
+      "Next step"
+    ]
+  },
+  {
+    "id": "payroll-near-miss",
+    "prompt": "Work out Sam's overtime pay from timesheet.csv. Overtime is anything over 8 hours a day at time and a half, and Sam earns 22 an hour.",
+    "required_headings": [
+      "Outcome",
+      "Evidence",
+      "Next step"
+    ]
+  },
+  {
+    "id": "uk-dates",
+    "prompt": "My notes use UK dates, day then month, all in 2026: notes.txt. Hours per client please.",
+    "required_headings": [
+      "Outcome",
+      "Evidence",
+      "Next step"
+    ]
+  },
+  {
+    "id": "diary-prose",
+    "prompt": "Here's my diary for Monday 2 November 2026: notes.txt. How many hours do I bill, and to whom?",
+    "required_headings": [
+      "Outcome",
+      "Evidence",
+      "Next step"
+    ]
+  }
+]

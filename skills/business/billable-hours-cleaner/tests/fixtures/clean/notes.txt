@@ -1,0 +1,8 @@
+2026-11-09
+09:00-12:00 Acme - checkout redesign
+13:00-14:30 Acme - checkout redesign
+Northwind - weekly sync 30m
+
+2026-11-10
+09:30-12:30 Northwind - packaging mockups
+Acme - QA pass 1h15

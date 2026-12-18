@@ -1,0 +1,7 @@
+Thu 12 Nov
+09:00-11:00 Acme - sprint planning
+10:30-12:00 Northwind - print files
+13:00-15:00 Acme - build
+14:00-16:00 Acme - build
+Fri 13 Nov
+09:00-10:00 Northwind - print files

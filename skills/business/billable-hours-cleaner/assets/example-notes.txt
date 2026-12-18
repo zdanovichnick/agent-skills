@@ -1,0 +1,19 @@
+Mon 2 Nov
+9:00-11:30 Acme - homepage wireframes
+Acme call 40m
+12-13 lunch
+13:30-15:00 Northwind - logo revisions
+admin 30m
+
+Tue 3 Nov
+- 9-12 Acme - homepage build
+- Northwind - feedback call (non-billable) 30m
+- 11:30-12:30 Northwind - colour options
+- Acme - fix contact form
+- 1:30 Harbor Dental - booking page
+
+Wed 4 Nov
+Acme - homepage build 2h
+Acme - homepage build 2h
+Harbor Dental - booking page 1h15
+2-3h Northwind brand guide

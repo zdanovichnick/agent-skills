@@ -371,6 +371,25 @@
         "references/scoring.md",
         "scripts/score.py"
       ]
+    },
+    {
+      "id": "billable-hours-cleaner",
+      "name": "Billable Hours Cleaner",
+      "category": "business",
+      "summary": "Paste your messy time notes. Get clean billable hours per client, rounded and priced your way, with every line that would double bill or has no hours held back for you to decide.",
+      "tier": "free",
+      "status": "available",
+      "version": "1.0.0",
+      "license": "MIT",
+      "path": "skills/business/billable-hours-cleaner",
+      "files": [
+        "LICENSE",
+        "SKILL.md",
+        "assets/example-notes.txt",
+        "references/checks.md",
+        "references/notes-format.md",
+        "scripts/time_notes.py"
+      ]
     }
   ]
 }
