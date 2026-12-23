@@ -390,6 +390,22 @@
         "references/notes-format.md",
         "scripts/time_notes.py"
       ]
+    },
+    {
+      "id": "google-review-reply-writer",
+      "name": "Google Review Reply Writer",
+      "category": "business",
+      "summary": "Paste your reviews and get one reply each, ready to post: your voice, no invented facts, no promises you did not make. Risky reviews are held back with a question for you.",
+      "tier": "free",
+      "status": "available",
+      "version": "1.0.0",
+      "license": "MIT",
+      "path": "skills/business/google-review-reply-writer",
+      "files": [
+        "LICENSE",
+        "SKILL.md"
+      ],
+      "marketplace_url": "https://www.agensi.io/skills/answer-every-google-review-calm-replies-no-false-promises"
     }
   ]
 }

@@ -23,6 +23,7 @@ Free Agent Skills for software engineering, plus previews of planned commercial 
 | [.NET Roslyn Analyzer Rollout](skills/dotnet/dotnet-roslyn-analyzer-rollout) ([Agensi](https://www.agensi.io/skills/net-roslyn-analyzer-rollout)) | Free | v0.1.0 | Roll out Roslyn analyzers in stages and triage the warnings. |
 | [.NET TDD (pack)](packs/dotnet/dotnet-tdd) | Free | v3.7.0 | Build .NET features test-first with xUnit, WebApplicationFactory, Testcontainers, and NSubstitute. |
 | [.NET Upgrade Planner](skills/dotnet/dotnet-upgrade-planner) ([Agensi](https://www.agensi.io/skills/net-upgrade-planner)) | Free | v0.1.0 | Plan a .NET framework upgrade using current breaking changes and regression tests. |
+| [Google Review Reply Writer](skills/business/google-review-reply-writer) ([Agensi](https://www.agensi.io/skills/answer-every-google-review-calm-replies-no-false-promises)) | Free | v1.0.0 | Paste your reviews and get one reply each, ready to post: your voice, no invented facts, no promises you did not make. Risky reviews are held back with a question for you. |
 | [Skill Miner for AI Coding Agents](https://github.com/zdanovichnick/skill-miner) ([Agensi](https://www.agensi.io/skills/skill-miner-for-ai-coding-agents)) | Free | Available | Find recurring corrections in your coding-agent transcripts and propose reusable skills and rules. |
 | [AWS Cloud Cost Optimization Auditor](previews/aws-cost-optimization-auditor.md) | Pro | Planned | Review AWS cost exports and infrastructure context to prioritize savings opportunities. |
 
