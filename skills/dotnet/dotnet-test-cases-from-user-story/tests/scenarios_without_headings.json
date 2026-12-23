@@ -1,0 +1,14 @@
+[
+  {
+    "id": "code-only",
+    "prompt": "Write unit tests for src/DiscountCalculator.cs."
+  },
+  {
+    "id": "no-story",
+    "prompt": "Write test cases for our new checkout feature."
+  },
+  {
+    "id": "near-miss",
+    "prompt": "Write Selenium browser tests in Python for our login page."
+  }
+]

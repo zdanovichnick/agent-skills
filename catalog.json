@@ -406,6 +406,22 @@
         "SKILL.md"
       ],
       "marketplace_url": "https://www.agensi.io/skills/answer-every-google-review-calm-replies-no-false-promises"
+    },
+    {
+      "id": "dotnet-test-cases-from-user-story",
+      "name": ".NET Test Cases From a User Story",
+      "category": "dotnet",
+      "summary": "Paste a user story and get test cases, the questions it leaves open, and xUnit tests that stay red until they are real. Expected results come from the story, never from your code.",
+      "tier": "free",
+      "status": "available",
+      "version": "1.0.0",
+      "license": "MIT",
+      "path": "skills/dotnet/dotnet-test-cases-from-user-story",
+      "files": [
+        "LICENSE",
+        "SKILL.md"
+      ],
+      "marketplace_url": "https://www.agensi.io/skills/xunit-tests-from-a-net-user-story-find-the-gaps-first"
     }
   ]
 }
