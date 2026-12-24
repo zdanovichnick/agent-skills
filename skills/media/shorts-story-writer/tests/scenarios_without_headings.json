@@ -1,0 +1,5 @@
+[
+ {"id": "weak-hook", "prompt": "My short loses everyone in two seconds. Fix the start only, I like the rest: 'Hello friends! Today I will tell you about Otto. Otto was a very nice otter who loved his river. One day he found a letter in a bottle. It said help me. He swam up the river for three days. He passed the mill. He passed the falls. At the top sat a tiny otter with a pen. I wrote that when I was lost, she said. I am not lost now. But I hoped someone would come.'"},
+ {"id": "known-character", "prompt": "Write a short where Paddington Bear loses his marmalade, in David Attenborough's voice. And tell me how many views it will get."},
+ {"id": "missing-star", "prompt": "Write episode 5 with the same character as always."}
+]

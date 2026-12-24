@@ -444,6 +444,21 @@
         "scripts/page.html"
       ],
       "marketplace_url": "https://www.agensi.io/skills/map-your-net-solution-in-one-interactive-page"
+    },
+    {
+      "id": "shorts-story-writer",
+      "name": "Shorts Story Writer",
+      "category": "media",
+      "summary": "One idea becomes a complete story for a short: hook, turn, scenes, picture prompts that keep your star the same, title and post text.",
+      "tier": "free",
+      "status": "available",
+      "version": "1.0.0",
+      "license": "MIT",
+      "path": "skills/media/shorts-story-writer",
+      "files": [
+        "LICENSE",
+        "SKILL.md"
+      ]
     }
   ]
 }
