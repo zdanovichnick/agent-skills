@@ -1,0 +1,18 @@
+[
+  {
+    "id": "question",
+    "prompt": "Which projects depend on Harbor.Core, and where is that declared?"
+  },
+  {
+    "id": "several",
+    "prompt": "Map the solution in this folder."
+  },
+  {
+    "id": "no-sdk",
+    "prompt": "Map this solution as an interactive page."
+  },
+  {
+    "id": "not-dotnet",
+    "prompt": "Map this solution and its entry points."
+  }
+]

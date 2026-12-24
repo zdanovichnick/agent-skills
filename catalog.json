@@ -422,6 +422,28 @@
         "SKILL.md"
       ],
       "marketplace_url": "https://www.agensi.io/skills/xunit-tests-from-a-net-user-story-find-the-gaps-first"
+    },
+    {
+      "id": "dotnet-solution-map",
+      "name": ".NET Solution Map",
+      "category": "dotnet",
+      "summary": "Point it at a C# solution and get one offline interactive HTML page with its projects, dependencies, entry points and main flows, each with file and line. The solution is never built or run.",
+      "tier": "free",
+      "status": "available",
+      "version": "1.0.0",
+      "license": "MIT",
+      "path": "skills/dotnet/dotnet-solution-map",
+      "files": [
+        "LICENSE",
+        "SKILL.md",
+        "scripts/CallGraph.cs",
+        "scripts/EntryPoints.cs",
+        "scripts/Program.cs",
+        "scripts/Projects.cs",
+        "scripts/SolutionMap.csproj",
+        "scripts/page.html"
+      ],
+      "marketplace_url": "https://www.agensi.io/skills/map-your-net-solution-in-one-interactive-page"
     }
   ]
 }

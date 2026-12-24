@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+__MARKER__
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>__TITLE__ solution map</title>
+<style>
+:root{--bg:#f3f5f7;--card:#fff;--ink:#12212e;--soft:#526372;--line:#d3dbe2;--accent:#0b6e75;--tint:#e1f0f0;--use:#0b6e75;--by:#b4540a;--warn:#8a4b00;--mono:ui-monospace,"Cascadia Code",Consolas,Menlo,monospace}
+@media(prefers-color-scheme:dark){:root{--bg:#0e161d;--card:#16212b;--ink:#e4ecf2;--soft:#9db0bf;--line:#2b3b48;--accent:#5cc9cd;--tint:#17343a;--use:#5cc9cd;--by:#f0a35c;--warn:#f0b36c}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,"Segoe UI",sans-serif}
+header,main{max-width:1320px;margin:0 auto;padding:0 24px}
+header{padding-top:36px}
+h1{font-size:34px;line-height:1.15;margin:0;letter-spacing:-.02em;overflow-wrap:anywhere}
+h2{font-size:22px;margin:0 0 4px}
+h3{font-size:17px;margin:0}
+p{margin:0}
+.sub{color:var(--soft);max-width:75ch}
+.sum{font-size:18px;max-width:72ch;margin:14px 0 0}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin-top:22px}
+nav div{max-width:1320px;margin:0 auto;padding:0 16px;display:flex;gap:4px;overflow-x:auto}
+nav a{padding:12px 10px;color:var(--ink);text-decoration:none;white-space:nowrap;font-weight:600;font-size:15px}
+nav a:hover{color:var(--accent)}
+nav b{color:var(--soft);font-weight:400;margin-left:4px}
+section{padding:34px 0 10px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-top:14px}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.loc{font:13px/1.4 var(--mono);color:var(--accent);background:none;border:0;padding:2px 0;cursor:pointer;text-align:left;overflow-wrap:anywhere;text-decoration:none}
+.loc:hover{text-decoration:underline}
+.map{display:grid;grid-template-columns:minmax(0,1fr) 340px}
+.map>div:first-child{overflow:auto;max-height:78vh}.map svg{display:block;margin:auto}
+aside{border-left:1px solid var(--line);padding:18px;overflow:auto;max-height:78vh}
+aside h4{margin:16px 0 4px;font-size:14px;color:var(--soft);font-weight:600}
+aside ul{margin:0;padding:0;list-style:none}
+aside li{padding:3px 0;overflow-wrap:anywhere}
+.node{cursor:pointer}
+.node rect{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+.node text{fill:var(--ink);font:600 13px system-ui,"Segoe UI",sans-serif}
+.node .k{fill:var(--soft);font-weight:400;font-size:12px}
+.node.host rect{fill:var(--tint);stroke:var(--accent)}
+.node:focus{outline:none}.node:focus-visible rect,.node.on rect{stroke:var(--accent);stroke-width:3}
+.dim{opacity:.22}
+.edge{fill:none;stroke:var(--soft);stroke-width:1.3;opacity:.55}
+.edge.implied{opacity:.14}.edge.runs{stroke-dasharray:5 4}
+.edge.use{stroke:var(--use);opacity:1;stroke-width:2.2}.edge.by{stroke:var(--by);opacity:1;stroke-width:2.2}
+.bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:12px}
+.bar input[type=search]{flex:1 1 260px;max-width:420px}
+.bar input[type=search],select{padding:8px 11px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:5px 12px;cursor:pointer;font-size:14px}
+.chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--card)}
+.flows{display:grid;grid-template-columns:270px minmax(0,1fr)}
+.pick{border-right:1px solid var(--line);padding:10px;display:flex;flex-direction:column;gap:2px}
+.pick button{border:0;background:none;text-align:left;padding:10px 12px;border-radius:7px;cursor:pointer;font-weight:600}
+.pick button[aria-pressed=true]{background:var(--tint)}
+.flow{padding:18px;overflow-x:auto}
+.lanes{display:grid;gap:26px 34px;position:relative;margin-top:16px;width:max-content;min-width:100%}
+.lanes svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.lanes path{fill:none;stroke:var(--accent);stroke-width:2}
+.lanes marker path{fill:var(--accent);stroke:none}
+.lane{font-weight:600;font-size:14px;border-bottom:2px solid var(--accent);padding-bottom:5px}
+.step{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:11px 13px;width:270px;position:relative;z-index:1}
+.step b{font:600 13px/1.4 var(--mono);overflow-wrap:break-word;display:block}
+.step p{margin:5px 0;font-size:15px}
+.row{border-top:1px solid var(--line)}
+.row>button{display:grid;grid-template-columns:74px minmax(0,1.5fr) minmax(0,1fr);gap:4px 16px;width:100%;border:0;background:none;text-align:left;padding:10px 16px;cursor:pointer;align-items:baseline}
+.row>button:hover{background:var(--tint)}
+.row .t{font-weight:600}.row span,.row small{overflow-wrap:anywhere}.row small,.note{color:var(--soft);font-size:13.5px}
+.kind{font-size:13.5px;color:var(--accent);font-weight:600}
+.group{padding:16px 16px 7px;font-weight:700}
+.open{padding:4px 16px 16px 26px}
+.tree,.tree ul{list-style:none;margin:0;padding-left:18px}.tree{padding-left:0}
+.tree ul{border-left:1px solid var(--line);margin-left:7px}
+.tree li{padding:3px 0}
+.tw{border:0;background:none;cursor:pointer;width:22px;padding:0;color:var(--soft)}
+.tree code{font:600 13.5px var(--mono);overflow-wrap:anywhere}
+.how{color:var(--soft);font-size:13px}.fx{color:var(--by);font-size:14px}
+.list{margin:0;padding:12px 18px 12px 36px}.list li{padding:4px 0;overflow-wrap:anywhere}
+.more{margin:12px 16px 16px}
+#say{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:8px;opacity:0;transition:opacity .15s;pointer-events:none}
+#say.on{opacity:1}
+footer{max-width:1320px;margin:20px auto 0;padding:18px 24px 40px;color:var(--soft);font-size:14px}
+@media(max-width:900px){.map,.flows{grid-template-columns:1fr}aside{border-left:0;border-top:1px solid var(--line);max-height:none}.pick{border-right:0;border-bottom:1px solid var(--line)}header,main{padding-left:14px;padding-right:14px}.row>button{grid-template-columns:62px 1fr}.row>button .w{grid-column:2}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#say{transition:none}}
+@media print{nav{display:none}.map>div:first-child,aside{max-height:none}}
+</style>
+</head>
+<body>
+<header><h1 id="name"></h1><p class="sub" id="meta"></p><p class="sum" id="sum"></p></header>
+<nav aria-label="Sections"><div id="nav"></div></nav>
+<main id="main"></main>
+<footer id="foot"></footer>
+<div id="say" role="status"></div>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),$=id=>document.getElementById(id);
+function h(tag,props,...kids){const e=document.createElement(tag);for(const[k,v]of Object.entries(props||{})){if(v==null)continue;if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else if(k==='class')e.className=v;else e.setAttribute(k,v)}e.append(...kids.flat().filter(x=>x!=null));return e}
+function s(tag,props,...kids){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const[k,v]of Object.entries(props||{})){if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else e.setAttribute(k,v)}e.append(...kids);return e}
+let timer;function say(t){$('say').textContent=t;$('say').className='on';clearTimeout(timer);timer=setTimeout(()=>$('say').className='',1400)}
+async function copy(t){try{await navigator.clipboard.writeText(t)}catch{const a=h('textarea',{},t);document.body.append(a);a.select();document.execCommand('copy');a.remove()}say('Copied '+t)}
+function loc(at){const i=at.lastIndexOf(':'),f=at.slice(0,i),n=at.slice(i+1);
+ return D.link?h('a',{class:'loc',href:D.link.replaceAll('{file}',f.split('/').map(encodeURIComponent).join('/')).replaceAll('{line}',n),target:'_blank',rel:'noopener'},at):h('button',{class:'loc',type:'button',title:'Copy this location',onclick:e=>{e.stopPropagation();copy(at)}},at)}
+const count=(n,one,many)=>n+' '+(n===1?one:many||one+'s'),stop=(n)=>/[.!?]$/.test(n)?n:n+'.';
+function section(id,label,n,title,sub,...kids){$('nav').append(h('a',{href:'#'+id},label,n==null?null:h('b',{},String(n))));$('main').append(h('section',{id},h('h2',{},title),sub?h('p',{class:'sub'},sub):null,...kids))}
+
+const P=D.projects,byPath=new Map(P.map(p=>[p.path.toLowerCase(),p])),tests=P.filter(p=>p.isTest).length;
+$('name').textContent=D.name;
+$('meta').textContent=[count(P.length-tests,'project')+(tests?' and '+count(tests,'test project'):''),count(D.entries.length,'entry point'),'read from '+D.file+' on '+D.date].join(', ')+'.';
+if(D.summary)$('sum').textContent=D.summary;else $('sum').remove();
+
+/* Flows */
+if(D.flows.length){
+ const pick=h('div',{class:'pick'}),view=h('div',{class:'flow'});let shown;
+ function draw(){const g=view.querySelector('.lanes');if(!g)return;const v=g.querySelector('svg'),b=g.getBoundingClientRect(),c=[...g.querySelectorAll('.step')].map(x=>x.getBoundingClientRect());
+  v.replaceChildren(s('defs',{},s('marker',{id:'tip',viewBox:'0 0 8 8',refX:7,refY:4,markerWidth:7,markerHeight:7,orient:'auto'},s('path',{d:'M0 0L8 4L0 8z'}))));
+  for(let i=1;i<c.length;i++){const a=c[i-1],z=c[i],x=a.left+a.width/2-b.left,y=a.bottom-b.top,X=z.left+z.width/2-b.left,Y=z.top-b.top-2,m=(y+Y)/2;v.append(s('path',{d:x===X?`M${x} ${y}V${Y}`:`M${x} ${y}V${m}H${X}V${Y}`,'marker-end':'url(#tip)'}))}}
+ function show(f,b){shown=f;pick.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const lanes=[...new Set(f.steps.map(x=>x.project||'Other files'))],e=D.entries.find(x=>x.id===f.entry);
+  view.replaceChildren(h('h3',{},f.name),f.why?h('p',{class:'sub'},f.why):'',e?h('p',{class:'note'},'Starts at '+e.title+' ',loc(e.at)):'',
+   h('div',{class:'lanes',style:`grid-template-columns:repeat(${lanes.length},270px)`},s('svg',{'aria-hidden':'true'}),
+    lanes.map((l,i)=>h('div',{class:'lane',style:`grid-row:1;grid-column:${i+1}`},l)),
+    f.steps.map((x,i)=>h('div',{class:'step',style:`grid-row:${i+2};grid-column:${lanes.indexOf(x.project||'Other files')+1}`},h('b',{},(i+1)+'. ',x.symbol.split(/(?=\.)/).flatMap(w=>[h('wbr'),w])),h('p',{},x.does),loc(x.at)))));draw()}
+ D.flows.forEach((f,i)=>{const b=h('button',{type:'button',onclick:()=>show(f,b)},f.name);pick.append(b);if(!i)queueMicrotask(()=>show(f,b))});
+ addEventListener('resize',draw);
+ section('flows','Main flows',D.flows.length,'Main flows','Each column is a project. Every step names a line that was checked against the source.',h('div',{class:'box flows'},pick,view));
+}
+
+/* Project map */
+{
+ const edges=[];for(const p of P){for(const r of p.references){const t=byPath.get(r.to.toLowerCase());if(t&&t!==p)edges.push({a:p,b:t,at:r.at})}for(const r of p.runs){const t=byPath.get(r.to.toLowerCase());if(t)edges.push({a:p,b:t,at:r.at,runs:true})}}
+ const host=p=>!['Library','Tests'].includes(p.kind),stage=h('div'),side=h('aside'),box=h('div',{class:'box map'},stage,side);let withTests=false,on=null;
+ function layout(){
+  const N=P.filter(p=>withTests||!p.isTest),has=new Set(N),E=edges.filter(e=>has.has(e.a)&&has.has(e.b)),out=new Map(N.map(p=>[p,E.filter(e=>e.a===p).map(e=>e.b)])),level=new Map();
+  const depth=(p,seen)=>{if(level.has(p))return level.get(p);if(seen.has(p))return 0;seen.add(p);const v=Math.max(-1,...E.filter(e=>e.b===p).map(e=>depth(e.a,seen)))+1;seen.delete(p);level.set(p,v);return v};
+  N.forEach(p=>depth(p,new Set()));
+  const reach=(p,t,skip,seen=new Set())=>out.get(p).some(q=>q!==skip&&!seen.has(q)&&(seen.add(q),q===t||reach(q,t,null,seen)));
+  E.forEach(e=>e.implied=!e.runs&&reach(e.a,e.b,e.b));
+  const W=190,H=54,X=26,Y=74,per=Math.max(3,Math.floor((stage.clientWidth||940)/(W+X))),rows=[];
+  for(let l=0;l<=Math.max(...level.values());l++){const r=N.filter(p=>level.get(p)===l);if(r.length)rows.push(r)}
+  const pos=new Map();rows.forEach(r=>r.forEach((p,i)=>pos.set(p,i/r.length)));
+  for(let k=0;k<6;k++)for(const r of k%2?[...rows].reverse():rows){const w=p=>{const n=E.filter(e=>k%2?e.a===p:e.b===p).map(e=>pos.get(k%2?e.b:e.a));return n.length?n.reduce((a,b)=>a+b)/n.length:pos.get(p)};const m=new Map(r.map(p=>[p,w(p)]));r.sort((a,b)=>m.get(a)-m.get(b));r.forEach((p,i)=>pos.set(p,(i+.5)/r.length))}
+  const lines=rows.flatMap(r=>{const o=[];for(let i=0;i<r.length;i+=per)o.push(r.slice(i,i+per));return o}),wide=Math.max(...lines.map(l=>l.length))*(W+X)+X,xy=new Map();
+  lines.forEach((l,j)=>l.forEach((p,i)=>xy.set(p,[(wide-l.length*(W+X)+X)/2+i*(W+X),20+j*(H+Y)])));
+  const svg=s('svg',{width:wide,height:lines.length*(H+Y)-Y+40,role:'group','aria-label':'Project dependency map'});
+  for(const e of E){const[x,y]=xy.get(e.a),[u,v]=xy.get(e.b),same=y>=v,ay=same?y:y+H,by=same?v+H:v;e.el=s('path',{d:`M${x+W/2} ${ay}C${x+W/2} ${ay+(same?-40:42)} ${u+W/2} ${by+(same?40:-42)} ${u+W/2} ${by}`});svg.append(e.el)}
+  for(const p of N){const[x,y]=xy.get(p),short=p.name.length>25?'…'+p.name.slice(-24):p.name;p.el=s('g',{transform:`translate(${x} ${y})`,tabindex:0,role:'button','aria-label':p.name,onclick:()=>select(on===p?null:p),onkeydown:e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(on===p?null:p)}}},s('title',{},p.name),s('rect',{width:W,height:H,rx:8}),s('text',{x:12,y:23},short),s('text',{x:12,y:41,class:'k'},p.kind+(D.entries.some(e=>e.project===p.name)?', '+count(D.entries.filter(e=>e.project===p.name).length,'entry','entries'):'')));svg.append(p.el)}
+  stage.replaceChildren(svg);stage._=[N,E];select(on&&has.has(on)?on:null)}
+ function select(p){on=p;const[N,E]=stage._,near=new Set([p]);
+  E.forEach(e=>{const use=p&&e.a===p,by=p&&e.b===p;if(use)near.add(e.b);if(by)near.add(e.a);e.el.setAttribute('class','edge'+(e.implied?' implied':'')+(e.runs?' runs':'')+(use?' use':by?' by':p?' dim':''))});
+  N.forEach(q=>q.el.setAttribute('class','node'+(host(q)?' host':'')+(q===p?' on':'')+(p&&!near.has(q)?' dim':'')));
+  if(!p){side.replaceChildren(h('h3',{},'Pick a project'),h('p',{class:'sub'},'See what it uses, what uses it, its packages and where each link is declared.'),h('p',{class:'note',style:'margin-top:12px'},'Filled boxes can be started. A faint line is a reference that a longer path already covers.'+(edges.some(e=>e.runs)?' A dashed line means the Aspire host starts that project.':'')));return}
+  const list=(t,a,f)=>a.length?[h('h4',{},t+' ('+a.length+')'),h('ul',{},a.map(f))]:null,link=(q,at)=>h('li',{},h('button',{class:'loc',type:'button',style:'font-weight:700',onclick:()=>select(q)},q.name),' ',loc(at));
+  side.replaceChildren(h('h3',{},p.name),h('p',{class:'note'},[p.kind,p.framework||'framework not found',count(p.files,'C# file'),count(p.types,'type')].join(', ')),loc(p.path+':1'),
+   ...[list('Uses',E.filter(e=>e.a===p&&!e.runs),e=>link(e.b,e.at)),list('Starts',E.filter(e=>e.a===p&&e.runs),e=>link(e.b,e.at)),list('Used by',E.filter(e=>e.b===p&&!e.runs),e=>link(e.a,e.at)),list('Started by',E.filter(e=>e.b===p&&e.runs),e=>link(e.a,e.at)),
+   list('Databases',D.stores.filter(x=>x.project===p.name),x=>h('li',{},x.name+(x.sets.length?': '+x.sets.join(', '):'')+' ',loc(x.at))),list('Packages',p.packages,k=>h('li',{},k.name+(k.version?' '+k.version:'')+' ',loc(k.at)))].flat(2).filter(Boolean))}
+ section('map','Projects',P.length,'Project map','Lines run down, from a project to what it uses. Select a project to trace its links.',tests?h('div',{class:'bar'},h('label',{},h('input',{type:'checkbox',onchange:e=>{withTests=e.target.checked;layout()}}),' Show '+count(tests,'test project'))):null,box);
+ layout();let w=stage.clientWidth;addEventListener('resize',()=>{if(Math.abs(stage.clientWidth-w)>120){w=stage.clientWidth;layout()}});
+}
+
+/* Entry points */
+{
+ const names={start:'Start-up',http:'HTTP',page:'Page',hub:'SignalR',grpc:'gRPC',job:'Job',message:'Message',function:'Function'},kinds=[...new Set(D.entries.map(e=>e.kind))],rows=h('div'),chips=h('span',{class:'bar',style:'margin:0'});let kind=null,q='',proj='',max=150;
+ function branch(id,via,path,deep){const m=D.methods[id],loop=path.includes(id),n=loop?0:m.calls.length+m.effects.length,kids=h('ul'),li=h('li');let full=false;
+  const tw=n?h('button',{class:'tw',type:'button','aria-expanded':'false','aria-label':'Show calls from '+m.name,onclick:()=>open(kids.hidden)},'▸'):h('span',{class:'tw',style:'display:inline-block'});
+  function open(yes){if(yes&&!full){full=true;const next=path.concat(id);kids.append(...m.calls.map(c=>branch(c.to,c,next,deep-1)),...m.effects.map(x=>h('li',{},h('span',{class:'fx'},x.what+' '),loc(x.at))))}kids.hidden=!yes;tw.textContent=yes?'▾':'▸';tw.setAttribute('aria-expanded',yes)}
+  li.append(tw,h('code',{},m.name),' ',loc(m.at),via?h('span',{class:'how'},' called at ',loc(via.at),via.how?', '+via.how:''):'',loop?h('span',{class:'how'},' (recursive)'):'');if(n){li.append(kids);open(deep>0)}return li}
+ function row(e){const body=h('div',{class:'open',hidden:''}),b=h('button',{type:'button','aria-expanded':'false',onclick:()=>{if(!body.childNodes.length){body.append(h('p',{class:'note'},'Declared at ',loc(e.at),e.note?' '+e.note:''),e.roots.length?h('ul',{class:'tree'},e.roots.map(r=>branch(r,null,[],2))):h('p',{class:'note'},'There is no code to follow from here.'))}body.hidden=!body.hidden;b.setAttribute('aria-expanded',!body.hidden)}},h('span',{class:'kind'},names[e.kind]||e.kind),h('span',{},h('span',{class:'t'},e.title),e.handler?h('small',{},' '+e.handler):null),h('small',{class:'w'},e.at));return h('div',{class:'row'},b,body)}
+ function list(){const w=q.toLowerCase().split(/\s+/).filter(Boolean),f=D.entries.filter(e=>(!kind||e.kind===kind)&&(!proj||e.project===proj)&&w.every(x=>(e.title+' '+e.at+' '+(e.handler||'')).toLowerCase().includes(x)));rows.replaceChildren();let last;
+  for(const e of f.slice(0,max)){if(e.project!==last)rows.append(h('div',{class:'group'},last=e.project));rows.append(row(e))}
+  if(!f.length)rows.append(h('p',{class:'more sub'},D.entries.length?'Nothing matches. Clear the search or pick another kind.':'No entry points were found in this solution.'));
+  if(f.length>max)rows.append(h('button',{class:'chip more',type:'button',onclick:()=>{max+=300;list()}},'Show more ('+(f.length-max)+' left)'))}
+ for(const k of kinds){const b=h('button',{class:'chip',type:'button','aria-pressed':'false',onclick:()=>{kind=kind===k?null:k;max=150;[...chips.children].forEach(c=>c.setAttribute('aria-pressed',c===b&&kind===k));list()}},(names[k]||k)+' '+D.entries.filter(e=>e.kind===k).length);chips.append(b)}
+ section('entries','Entry points',D.entries.length,'Entry points','Where work starts. Open one to follow its calls through interfaces, registrations and message handlers.',h('div',{class:'bar'},h('input',{type:'search',placeholder:'Search route, handler or file','aria-label':'Search entry points',oninput:e=>{q=e.target.value;max=150;list()}}),h('select',{'aria-label':'Project',onchange:e=>{proj=e.target.value;max=150;list()}},h('option',{value:''},'All projects'),[...new Set(D.entries.map(e=>e.project))].map(p=>h('option',{value:p},p))),chips),h('div',{class:'box'},rows));list();
+}
+
+/* Gaps */
+section('gaps','Not covered',null,'What this map does not show','The code was read, not built or run.',h('div',{class:'box'},h('ul',{class:'list'},(D.notes||[]).map(n=>h('li',{},stop(n))),D.gaps.map(n=>h('li',{},stop(n))),
+ ['Calls made by reflection, generated code, middleware, filters and events are not followed.','Code inside .razor and .cshtml files is not followed. Their code-behind files are.','MSBuild conditions are not evaluated, so a conditional reference is shown as if it always applies.'].map(n=>h('li',{},n)))));
+$('foot').textContent='Made by reading source files on '+D.date+'. This page works offline and contains names and line numbers, not source code or settings.';
+</script>
+</body>
+</html>

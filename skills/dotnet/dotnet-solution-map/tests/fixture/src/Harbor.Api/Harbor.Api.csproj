@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <ProjectReference Include="..\Harbor.Core\Harbor.Core.csproj" />
+    <ProjectReference Include="$(SolutionDir)src\Harbor.Data\Harbor.Data.csproj" />
+  </ItemGroup>
+</Project>

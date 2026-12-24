@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Harbor.Api/Harbor.Api.csproj" />
+    <Project Path="src/Harbor.Core/Harbor.Core.csproj" />
+    <Project Path="src/Harbor.Data/Harbor.Data.csproj" />
+    <Project Path="src/Harbor.Worker/Harbor.Worker.csproj" />
+  </Folder>
+  <Project Path="tests/Harbor.Tests/Harbor.Tests.csproj" />
+</Solution>

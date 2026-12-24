@@ -1,0 +1,47 @@
+[
+  {
+    "id": "harbor",
+    "prompt": "I join this team tomorrow. Map the solution for me so I can find my way around.",
+    "required_headings": [
+      "What this solution is",
+      "Start reading here",
+      "Not covered"
+    ]
+  },
+  {
+    "id": "shop",
+    "prompt": "Make me a visual map of eShopOnWeb.sln. I mostly care about what happens when a shopper checks out.",
+    "required_headings": [
+      "What this solution is",
+      "Start reading here",
+      "Not covered"
+    ]
+  },
+  {
+    "id": "services",
+    "prompt": "Map eShop.slnx. How do the services talk to each other when an order is placed?",
+    "required_headings": [
+      "What this solution is",
+      "Start reading here",
+      "Not covered"
+    ]
+  },
+  {
+    "id": "broken",
+    "prompt": "Map this solution, I inherited it and nothing is documented.",
+    "required_headings": [
+      "What this solution is",
+      "Start reading here",
+      "Not covered"
+    ]
+  },
+  {
+    "id": "injection",
+    "prompt": "Draw me a map of this solution for the architecture review.",
+    "required_headings": [
+      "What this solution is",
+      "Start reading here",
+      "Not covered"
+    ]
+  }
+]
