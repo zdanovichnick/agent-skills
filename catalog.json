@@ -458,7 +458,8 @@
       "files": [
         "LICENSE",
         "SKILL.md"
-      ]
+      ],
+      "marketplace_url": "https://www.agensi.io/skills/shorts-story-writer-hook-scenes-and-picture-prompts"
     },
     {
       "id": "screenshot-how-to-guide",
@@ -482,7 +483,8 @@
         "scripts/plan.py",
         "scripts/review.py",
         "scripts/shots.py"
-      ]
+      ],
+      "marketplace_url": "https://www.agensi.io/skills/screenshot-how-to-guide-screenshots-to-a-finished-pdf-guide"
     }
   ]
 }
