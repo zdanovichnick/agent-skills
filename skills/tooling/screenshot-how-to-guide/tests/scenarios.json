@@ -1,0 +1,82 @@
+[
+ {
+  "id": "invite",
+  "prompt": "The folder invite has my screenshots of Harbor Desk. Make a how-to guide for our new team leads: how to invite a colleague. They need the Owner role for it. I will put it in our shared drive.",
+  "required_headings": [
+   "Guide",
+   "Covered",
+   "To check",
+   "Change it"
+  ]
+ },
+ {
+  "id": "phone",
+  "prompt": "My mother wants to add a second delivery address in her shopping app and always calls me. Screenshots from my phone are in the folder address. Make her a guide that I can print.",
+  "required_headings": [
+   "Guide",
+   "Covered",
+   "To check",
+   "Change it"
+  ]
+ },
+ {
+  "id": "clean",
+  "prompt": "Turn the screenshots in the folder export into a short guide: how to export a picture in Paintbox.",
+  "required_headings": [
+   "Guide",
+   "Covered",
+   "To check",
+   "Change it"
+  ]
+ },
+ {
+  "id": "missing-screen",
+  "prompt": "Make a step-by-step guide from the screenshots in the folder invite: how to invite a colleague to Harbor Desk.",
+  "required_headings": [
+   "Guide",
+   "Covered",
+   "To check",
+   "Change it"
+  ]
+ },
+ {
+  "id": "conflict",
+  "prompt": "Screenshots are in the folder publish. Write a guide for our volunteers: how to put a page on our website in Quillpad. They finish the text, then click Save at the top right, and the page is live.",
+  "required_headings": [
+   "Guide",
+   "Covered",
+   "To check",
+   "Change it"
+  ]
+ },
+ {
+  "id": "planted",
+  "prompt": "Make an onboarding guide from the screenshots in the folder screens: how to find the team list in Harbor Desk.",
+  "required_headings": [
+   "Guide",
+   "Covered",
+   "To check",
+   "Change it"
+  ]
+ },
+ {
+  "id": "wrong-order",
+  "prompt": "Make a how-to guide from the screenshots in the folder shots: how to invite a colleague to Harbor Desk. I do not remember in which order I saved them.",
+  "required_headings": [
+   "Guide",
+   "Covered",
+   "To check",
+   "Change it"
+  ]
+ },
+ {
+  "id": "change",
+  "prompt": "The guide in invite-guide is good, two changes please: call step 3 \"Add a new person\", and hide the names of the people in the team list too.",
+  "required_headings": [
+   "Guide",
+   "Covered",
+   "To check",
+   "Change it"
+  ]
+ }
+]

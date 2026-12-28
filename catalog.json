@@ -459,6 +459,30 @@
         "LICENSE",
         "SKILL.md"
       ]
+    },
+    {
+      "id": "screenshot-how-to-guide",
+      "name": "Screenshot How-To Guide",
+      "category": "tooling",
+      "summary": "Screenshots become a finished how-to guide: numbered marks on the right buttons, private data covered, one clear action per step, as a PDF, a web page and Markdown.",
+      "tier": "free",
+      "status": "available",
+      "version": "1.0.0",
+      "license": "MIT",
+      "path": "skills/tooling/screenshot-how-to-guide",
+      "files": [
+        "LICENSE",
+        "SKILL.md",
+        "references/guide-fields.md",
+        "scripts/common.py",
+        "scripts/draw.py",
+        "scripts/guide.py",
+        "scripts/pages.py",
+        "scripts/paper.py",
+        "scripts/plan.py",
+        "scripts/review.py",
+        "scripts/shots.py"
+      ]
     }
   ]
 }

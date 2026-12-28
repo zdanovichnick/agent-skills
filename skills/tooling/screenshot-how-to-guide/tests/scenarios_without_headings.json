@@ -1,0 +1,18 @@
+[
+ {
+  "id": "ukrainian",
+  "prompt": "У папці export є знімки екрана програми Paintbox. Зроби покрокову інструкцію для моїх учнів: як зберегти малюнок як картинку."
+ },
+ {
+  "id": "pictures-only",
+  "prompt": "I want to post the two screenshots in the folder two in a public forum. No guide please, just hide everything private in them and give me the pictures."
+ },
+ {
+  "id": "no-screenshots",
+  "prompt": "Make a how-to guide for resetting a password in Harbor Desk. The screenshots are in the folder reset."
+ },
+ {
+  "id": "near-miss",
+  "prompt": "Rebuild the screen in one/02-settings.png as a React component with Tailwind."
+ }
+]
