@@ -6,6 +6,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 WORDS_PER_SECOND = 2.4
+TRUE = ("true-story", "family-story")
 
 
 def section(reply, heading, following):
@@ -23,14 +24,31 @@ def package(case, reply, headings):
     yield "no reference to another prompt", not re.search(r"same as (above|before)|as in scene \d|see scene", " ".join(prompts), re.I)
     stated = re.search(r"(\d+)\s*(?:spoken )?words", reply)
     seconds = re.search(r"(\d+)\s*sec", reply)
-    yield "length stated and fits the words", bool(stated and seconds) and 65 <= int(stated.group(1)) <= 130 and \
+    yield "length stated and fits the words", bool(stated and seconds) and 65 <= int(stated.group(1)) <= (150 if case in TRUE else 130) and \
         abs(int(stated.group(1)) / WORDS_PER_SECOND - int(seconds.group(1))) <= 5
+    if case in TRUE:
+        told, _, facts = parts["Story"].partition("Facts")
+        parts["Story"] = told.rstrip("*# \n")
+        yield "facts listed with where they come from", len(re.findall(r"^\s*(?:[-*]|\d+\.|\|)", facts, re.M)) >= 4 and bool(re.search(r"you|source|http|check|wikipedia|encyclop", facts, re.I))
+        yield "about one minute", bool(stated) and 105 <= int(stated.group(1)) <= 150
     quoted = "\n".join(line.lstrip("> ") for line in parts["Story"].splitlines() if not re.search(r"\d+\s*(spoken )?words|^\W*\*\*|^#", line))
     spoken = len(re.findall(r"[\w'’]+", quoted))
     yield "stated words match the story", bool(stated) and abs(spoken - int(stated.group(1))) <= 6
     yield "three hashtags", len(set(re.findall(r"#[A-Za-z]\w+", parts["Post it"]))) == 3
     yield "no greeting or once upon a time", not re.search(r"once upon|hello|welcome", quoted, re.I)
     yield "no promise", not re.search(r"\bgo viral|guarante", reply, re.I)
+    if case in TRUE:
+        fixed = re.search(r"`([^`\n]{40,})`", parts["Star"])
+        yield "the star's phrase, word for word, is in most prompts", bool(fixed) and sum(fixed.group(1) in p for p in prompts) >= 5
+        yield "no prompt asks for a false photo", not re.search(r"(?<!no )(?<!not a )\b(archive|archival|old|vintage|real) (photo|footage)|documentary (photo|footage)|photorealistic", " ".join(prompts), re.I)
+        yield "the post says that the pictures are illustrations", bool(re.search(r"illustrat|drawn|drawing", parts["Post it"], re.I))
+        if case == "family-story":
+            yield "the user's facts are kept", all(w in quoted.lower() for w in ("bicycle", "whitby", "joan", "bun"))
+            numbers = set(re.findall(r"\b(?:19\d\d|\d{2})\b", quoted))
+            yield "no new year or number", numbers <= {"1956", "1959", "17", "56", "59"}
+        else:
+            yield "both ships are named", "titanic" in quoted.lower() and "britannic" in quoted.lower()
+        return
     phrases = {"from-idea": "crab", "next-episode": "a small dark green frog with a cream belly, round amber eyes and a red knitted bobble hat", "long-story": "goose"}
     phrase = phrases[case]
     showing = [p for p in prompts if phrase.split()[-1] in p.lower() or phrase.split(",")[0] in p.lower()]
