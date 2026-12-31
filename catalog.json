@@ -485,7 +485,8 @@
         "scripts/review.py",
         "scripts/screens.py",
         "scripts/sound.py"
-      ]
+      ],
+      "marketplace_url": "https://www.agensi.io/skills/trivia-shorts-maker-any-topic-to-a-finished-quiz-video"
     },
     {
       "id": "screenshot-how-to-guide",

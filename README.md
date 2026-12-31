@@ -29,7 +29,7 @@ Free Agent Skills for software engineering, plus previews of planned commercial 
 | [Screenshot How-To Guide](skills/tooling/screenshot-how-to-guide) ([Agensi](https://www.agensi.io/skills/screenshot-how-to-guide-screenshots-to-a-finished-pdf-guide)) | Free | v1.0.0 | Screenshots become a finished how-to guide: numbered marks on the right buttons, private data covered, one clear action per step, as a PDF, a web page and Markdown. |
 | [Shorts Story Writer](skills/media/shorts-story-writer) ([Agensi](https://www.agensi.io/skills/shorts-story-writer-hook-scenes-and-picture-prompts)) | Free | v1.1.0 | One idea becomes a complete story for a short: hook, turn, scenes, picture prompts that keep your star the same, title and post text. |
 | [Skill Miner for AI Coding Agents](https://github.com/zdanovichnick/skill-miner) ([Agensi](https://www.agensi.io/skills/skill-miner-for-ai-coding-agents)) | Free | Available | Find recurring corrections in your coding-agent transcripts and propose reusable skills and rules. |
-| [Trivia Shorts Maker](skills/media/trivia-shorts-maker) | Free | v1.0.0 | Any topic becomes a finished quiz video: questions with proven answers, ticking clock, reveal, score levels, sound, cover and post text. |
+| [Trivia Shorts Maker](skills/media/trivia-shorts-maker) ([Agensi](https://www.agensi.io/skills/trivia-shorts-maker-any-topic-to-a-finished-quiz-video)) | Free | v1.0.0 | Any topic becomes a finished quiz video: questions with proven answers, ticking clock, reveal, score levels, sound, cover and post text. |
 | [AWS Cloud Cost Optimization Auditor](previews/aws-cost-optimization-auditor.md) | Pro | Planned | Review AWS cost exports and infrastructure context to prioritize savings opportunities. |
 
 <!-- catalog:end -->
