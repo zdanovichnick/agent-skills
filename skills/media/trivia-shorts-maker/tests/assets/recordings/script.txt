@@ -1,0 +1,8 @@
+hook: Can you get three out of three?
+q1: What is the capital of Italy? Rome, Milan or Naples?
+a1: It is Rome.
+q2: Which animal is the tallest on land? The elephant, the giraffe or the ostrich?
+a2: The giraffe.
+q3: How many colours are in the flag of Germany? Two, three or four?
+a3: Three: black, red and gold.
+end: How many did you get?

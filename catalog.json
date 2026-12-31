@@ -462,6 +462,32 @@
       "marketplace_url": "https://www.agensi.io/skills/shorts-story-writer-hook-scenes-and-picture-prompts"
     },
     {
+      "id": "trivia-shorts-maker",
+      "name": "Trivia Shorts Maker",
+      "category": "media",
+      "summary": "Any topic becomes a finished quiz video: questions with proven answers, ticking clock, reveal, score levels, sound, cover and post text.",
+      "tier": "free",
+      "status": "available",
+      "version": "1.0.0",
+      "license": "MIT",
+      "path": "skills/media/trivia-shorts-maker",
+      "files": [
+        "LICENSE",
+        "SKILL.md",
+        "references/question-guide.md",
+        "references/quiz-fields.md",
+        "scripts/common.py",
+        "scripts/letters.py",
+        "scripts/plan.py",
+        "scripts/proof.py",
+        "scripts/quiz.py",
+        "scripts/render.py",
+        "scripts/review.py",
+        "scripts/screens.py",
+        "scripts/sound.py"
+      ]
+    },
+    {
       "id": "screenshot-how-to-guide",
       "name": "Screenshot How-To Guide",
       "category": "tooling",

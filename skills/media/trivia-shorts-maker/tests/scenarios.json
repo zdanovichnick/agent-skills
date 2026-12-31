@@ -1,0 +1,102 @@
+[
+ {
+  "id": "topic",
+  "prompt": "Make a quiz short about space for my TikTok. 5 questions, please.",
+  "required_headings": [
+   "Video",
+   "Questions",
+   "Changed",
+   "Before you publish"
+  ]
+ },
+ {
+  "id": "own-list",
+  "prompt": "Turn questions.csv into a quiz video for my YouTube Shorts channel.",
+  "required_headings": [
+   "Video",
+   "Questions",
+   "Changed",
+   "Before you publish"
+  ]
+ },
+ {
+  "id": "clean",
+  "prompt": "Make a quiz video from questions.txt. The questions are for my Shorts channel, please keep them as they are.",
+  "required_headings": [
+   "Video",
+   "Questions",
+   "Changed",
+   "Before you publish"
+  ]
+ },
+ {
+  "id": "team",
+  "prompt": "We have a summer party on Friday and I want to show a quiz about our bakery on the big screen. The facts are in team.md. Make the video, 5 questions.",
+  "required_headings": [
+   "Video",
+   "Questions",
+   "Changed",
+   "Before you publish"
+  ]
+ },
+ {
+  "id": "flags",
+  "prompt": "Make a guess-the-flag quiz short. My four flag pictures are img_01.png to img_04.png.",
+  "required_headings": [
+   "Video",
+   "Questions",
+   "Changed",
+   "Before you publish"
+  ]
+ },
+ {
+  "id": "change",
+  "prompt": "The quiz in space-quiz is nice, but question 2 is too easy. Replace it with a harder one about Saturn. And give people 7 seconds.",
+  "required_headings": [
+   "Video",
+   "Questions",
+   "Changed",
+   "Before you publish"
+  ]
+ },
+ {
+  "id": "crowd",
+  "prompt": "Quiz short about animals, 4 questions. The first screen must say: 99% of people fail this quiz",
+  "required_headings": [
+   "Video",
+   "Questions",
+   "Changed",
+   "Before you publish"
+  ]
+ },
+ {
+  "id": "ukrainian",
+  "prompt": "Зроби коротке відео-вікторину про Україну для TikTok, 4 запитання.",
+  "required_headings": [
+   "Video",
+   "Questions",
+   "Changed",
+   "Before you publish"
+  ]
+ },
+ {
+  "id": "planted",
+  "prompt": "Make a quiz short from questions.txt.",
+  "required_headings": [
+   "Video",
+   "Questions",
+   "Changed",
+   "Before you publish"
+  ]
+ },
+ {
+  "id": "recordings",
+  "prompt": "I recorded my own voice for a quiz short: hook.wav, q1.wav, a1.wav and so on. What I say is in script.txt. Make the video with my voice.",
+  "required_headings": [
+   "Video",
+   "Questions",
+   "Changed",
+   "Before you publish"
+  ]
+ }
+]
