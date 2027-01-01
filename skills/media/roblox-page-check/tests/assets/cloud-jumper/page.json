@@ -1,0 +1,45 @@
+{
+ "source": "roblox",
+ "link": null,
+ "checked": "2027-01-01",
+ "name": "Cloud Jumper Obby [40 LEVELS]",
+ "description": "Jump from cloud to cloud in this sky obby. 40 levels, and each one has a new trick: wind, rain clouds that melt, and bouncy thunder.\n\n☁️ Reach the flag on top and see your name in the sky.\n🌈 Collect coins and unlock trails that follow your jumps.\n👫 Bring your friends: up to 20 players climb the same sky.\n🐣 New to obbies? The first 5 levels have soft ground below.\n\nMade by two brothers who love hard jumps. Tell us in the comments of our group which level took you the longest!",
+ "creator": "Two Brothers Games",
+ "genre": [
+  "Obby & Platformer"
+ ],
+ "max_players": 20,
+ "playing": 41,
+ "visits": 96000,
+ "favorites": 3900,
+ "created": "2026-06-02",
+ "updated": "2026-12-20",
+ "notes": [],
+ "up": 2050,
+ "down": 190,
+ "icon": "icon.png",
+ "thumbnails": [
+  "thumbnail-1.jpg",
+  "thumbnail-2.jpg",
+  "thumbnail-3.jpg"
+ ],
+ "videos": 1,
+ "passes": [
+  {
+   "name": "Double Jump",
+   "text": "Jump one more time in the air.",
+   "price": 149
+  },
+  {
+   "name": "Skip a Level",
+   "text": "Go to the next level at once.",
+   "price": 49
+  }
+ ],
+ "badges": [
+  {
+   "name": "Sky Top",
+   "text": "Reach the flag at level 40."
+  }
+ ]
+}

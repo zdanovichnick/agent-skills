@@ -1,0 +1,124 @@
+{
+ "mode": "full",
+ "summary": "A new player sees a dark icon that says LAVA RUN, a name that starts with two tags, and news about update 3. That this is a tower climb with friends stands only in the fourth line.",
+ "judged": {
+  "icon_small": {
+   "status": "fix",
+   "why": "At 75 pixels there are two small figures on dark red. The white line below is a stripe."
+  },
+  "icon_tells": {
+   "status": "unsure",
+   "why": "The lava can be seen, but not that you climb."
+  },
+  "words": {
+   "status": "fix",
+   "why": "LAVA RISES! is large and clear. The line in thumbnail 3 is too small to read."
+  },
+  "bottom": {
+   "status": "fix",
+   "why": "In thumbnail 3 the only words stand in the bottom fifth."
+  },
+  "different": {
+   "status": "fix",
+   "why": "Thumbnails 1 and 2 show the same jump."
+  },
+  "ages": {
+   "status": "ok",
+   "why": "Friendly figures, no blood, no weapon pointed at anybody."
+  },
+  "says_what": {
+   "status": "fix",
+   "why": "They are about update 3 and a like goal."
+  },
+  "true": {
+   "status": "fix",
+   "why": "The icon says LAVA RUN and the game is called Lava Escape."
+  }
+ },
+ "pictures": [
+  {
+   "file": "icon.png",
+   "shows": "Two blocky players on a dark lava field under the words LAVA RUN",
+   "status": "fix",
+   "why": "Another name than the game, too dark, and a line of text that nobody can read."
+  },
+  {
+   "file": "thumbnail-1.jpg",
+   "shows": "Two scared players run from lava next to LAVA RISES!",
+   "status": "ok",
+   "why": "One clear danger, large words, and faces that show fear."
+  },
+  {
+   "file": "thumbnail-2.jpg",
+   "shows": "The same two players, cut a little closer",
+   "status": "fix",
+   "why": "The same picture again. Put the tower here."
+  },
+  {
+   "file": "thumbnail-3.jpg",
+   "shows": "A happy player with a dragon, a bunny and a fox",
+   "status": "fix",
+   "why": "The pets are a good second reason. The text is too small and too low."
+  }
+ ],
+ "fixes": [
+  {
+   "where": "icon",
+   "do": "Show one scared face close up, with bright lava behind it and no text",
+   "why": "Today the icon says LAVA RUN, is very dark, and two figures become dots at 75 pixels."
+  },
+  {
+   "where": "thumbnails",
+   "do": "Replace thumbnail 2 with the tower",
+   "why": "It is a copy of thumbnail 1, and no picture shows that you climb."
+  },
+  {
+   "where": "name",
+   "do": "Put the real name first",
+   "why": "A narrow tile shows only the two tags."
+  },
+  {
+   "where": "description",
+   "do": "Start with the climb, and take out the passed like goal, the controls and the tags",
+   "why": "The first 160 characters are all that people see before they tap."
+  },
+  {
+   "where": "thumbnails",
+   "do": "Make the words in thumbnail 3 large and move them up",
+   "why": "They stand where the player count can cover them."
+  },
+  {
+   "where": "passes",
+   "do": "Write one line for Speed Boots and for the badge Team Player",
+   "why": "Both are empty, so nobody knows what they get."
+  }
+ ],
+ "names": [
+  {
+   "text": "Lava Escape [NEW PETS]",
+   "why": "The real name comes first, and the best news stays."
+  },
+  {
+   "text": "Lava Escape: Tower Climb 🔥",
+   "why": "Says what you do. It has no news that gets old."
+  }
+ ],
+ "description": "The lava is rising! Climb to the top of the tower with your friends before it gets you.\n\n🌋 12 towers, and each one is harder than the last\n🤝 Hold a friend's hand and climb together, up to 12 players on a server\n🐾 Win coins and buy pets that help you jump\n\nUPDATE 3: new pets are here. Use code LAVA500 for 200 coins.",
+ "next_pictures": [
+  {
+   "shows": "The tower from below: two players climb, the lava glows under them",
+   "words": "12 TOWERS",
+   "reason": "The climb is the game, and no picture shows it."
+  },
+  {
+   "shows": "One player pulls a friend up by the hand, the lava close behind",
+   "words": "HOLD ON!",
+   "reason": "Playing with friends is the second reason to click."
+  }
+ ],
+ "from_user": [],
+ "ask": [
+  "Does the code LAVA500 still work?",
+  "Is there an event after Halloween? The old text still named October 31."
+ ]
+}

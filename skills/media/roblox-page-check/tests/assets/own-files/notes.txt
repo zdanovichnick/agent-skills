@@ -1,0 +1,10 @@
+My game: Happy Farm Friends
+Page text so far:
+Welcome to my farm game!! It is a very fun farm game where you farm on your farm. Please like and favorite!
+
+What you do in it:
+- plant carrots and wait 2 minutes until they grow
+- feed chickens, they lay eggs
+- sell eggs and carrots at the market, buy more land (6 fields in total)
+- friends can visit your farm and water your plants
+Up to 8 players on a server.

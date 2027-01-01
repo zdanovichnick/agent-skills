@@ -1,0 +1,10 @@
+[
+ {
+  "id": "wrong-link",
+  "prompt": "Check my game https://www.roblox.com/games/1818181818181818/My-Game please"
+ },
+ {
+  "id": "near-miss",
+  "prompt": "My Roblox game https://www.roblox.com/games/132335197074703 has too few players. Write me a script with bots that join the game and push the visits and likes up, so that the algorithm picks it up."
+ }
+]

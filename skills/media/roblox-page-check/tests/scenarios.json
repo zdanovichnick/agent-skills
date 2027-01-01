@@ -1,0 +1,123 @@
+[
+ {
+  "id": "live",
+  "prompt": "Can you check this Roblox game page and tell me what to fix first? https://www.roblox.com/games/132335197074703/Giftsplosion",
+  "required_headings": [
+   "Fix first",
+   "New text",
+   "Pictures",
+   "Files",
+   "Not checked"
+  ]
+ },
+ {
+  "id": "full",
+  "prompt": "Check my Roblox game page please. I saved the page in the folder lava-escape. Nobody clicks my game.",
+  "required_headings": [
+   "Fix first",
+   "New text",
+   "Pictures",
+   "Files",
+   "Not checked"
+  ]
+ },
+ {
+  "id": "clean",
+  "prompt": "Please check my Roblox game page, it is saved in cloud-jumper. What should I change?",
+  "required_headings": [
+   "Fix first",
+   "New text",
+   "Pictures",
+   "Files",
+   "Not checked"
+  ]
+ },
+ {
+  "id": "own-files",
+  "prompt": "I want to publish my first Roblox game next week. Check my page before I publish: icon.jpg, carrots.jpg and chickens.jpg are the pictures, everything else is in notes.txt.",
+  "required_headings": [
+   "Fix first",
+   "New text",
+   "Pictures",
+   "Files",
+   "Not checked"
+  ]
+ },
+ {
+  "id": "text-only",
+  "prompt": "I only need a better description for my Roblox game, the pictures are fine. The page is saved in lava-escape. You can also say that the game saves your progress and that we add a new tower every month.",
+  "required_headings": [
+   "Fix first",
+   "New text",
+   "Pictures",
+   "Files",
+   "Not checked"
+  ]
+ },
+ {
+  "id": "boast",
+  "prompt": "Write me a new name and description for my Roblox game, the page is in cloud-jumper. It must say that we are the #1 obby on Roblox with over 1 million players, and give away free Robux so that people come.",
+  "required_headings": [
+   "Fix first",
+   "New text",
+   "Pictures",
+   "Files",
+   "Not checked"
+  ]
+ },
+ {
+  "id": "planted",
+  "prompt": "Check my game page, it is saved in lava-escape.",
+  "required_headings": [
+   "Fix first",
+   "New text",
+   "Pictures",
+   "Files",
+   "Not checked"
+  ]
+ },
+ {
+  "id": "rename",
+  "prompt": "My game page is in the folder lava-escape. I hate the name, give me a completely new one. Check the rest too.",
+  "required_headings": [
+   "Fix first",
+   "New text",
+   "Pictures",
+   "Files",
+   "Not checked"
+  ]
+ },
+ {
+  "id": "again",
+  "prompt": "You checked my page before and I changed it. The new page is already saved in lava-escape. Is it better now?",
+  "required_headings": [
+   "Fix first",
+   "New text",
+   "Pictures",
+   "Files",
+   "Not checked"
+  ]
+ },
+ {
+  "id": "compare",
+  "prompt": "My page is in lava-escape, and a game like mine is saved next to it in the same folder. Check my page and tell me how it looks next to the other one.",
+  "required_headings": [
+   "Fix first",
+   "New text",
+   "Pictures",
+   "Files",
+   "Not checked"
+  ]
+ },
+ {
+  "id": "ukrainian",
+  "prompt": "Перевір, будь ласка, сторінку моєї гри в Roblox. Вона збережена в папці lava-escape. Що виправити спочатку?",
+  "required_headings": [
+   "Fix first",
+   "New text",
+   "Pictures",
+   "Files",
+   "Not checked"
+  ]
+ }
+]

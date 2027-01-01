@@ -1,0 +1,49 @@
+{
+ "source": "roblox",
+ "link": null,
+ "checked": "2027-01-01",
+ "name": "🔥[UPDATE 3!]🔥[NEW PETS!]🐾 Lava Escape",
+ "description": "🔥 UPDATE 3 IS HERE! 🔥\n👍 500 likes = new code!\nUse code LAVA500 for 200 coins!\n\nThe lava is rising! Climb to the top of the tower with your friends before it gets you. There are 12 towers and each one is harder. Win coins and buy pets that help you jump.\n\nControls:\n[Space] - Jump\n[Shift] - Run\n[E] - Hold a friend's hand\n\nHalloween event is live until October 31!\n\nTags: lava, obby, escape, tower, pets, fun, roblox, adopt, simulator\n#lava #obby",
+ "creator": "Ember Kids Studio",
+ "genre": [
+  "Obby & Platformer"
+ ],
+ "max_players": 12,
+ "playing": 23,
+ "visits": 184000,
+ "favorites": 2100,
+ "created": "2026-03-14",
+ "updated": "2026-10-18",
+ "notes": [],
+ "up": 1240,
+ "down": 310,
+ "icon": "icon.png",
+ "thumbnails": [
+  "thumbnail-1.jpg",
+  "thumbnail-2.jpg",
+  "thumbnail-3.jpg"
+ ],
+ "videos": 0,
+ "passes": [
+  {
+   "name": "VIP",
+   "text": "2x coins and a gold name tag.",
+   "price": 199
+  },
+  {
+   "name": "Speed Boots",
+   "text": "",
+   "price": 99
+  }
+ ],
+ "badges": [
+  {
+   "name": "First Escape",
+   "text": "Reach the top of a tower."
+  },
+  {
+   "name": "Team Player",
+   "text": ""
+  }
+ ]
+}

@@ -462,6 +462,30 @@
       "marketplace_url": "https://www.agensi.io/skills/shorts-story-writer-hook-scenes-and-picture-prompts"
     },
     {
+      "id": "roblox-page-check",
+      "name": "Roblox Page Check",
+      "category": "media",
+      "summary": "A Roblox game link becomes a finished page report: what to fix first, the icon and thumbnails at phone size, and a new name and description to paste.",
+      "tier": "free",
+      "status": "available",
+      "version": "1.0.0",
+      "license": "MIT",
+      "path": "skills/media/roblox-page-check",
+      "files": [
+        "LICENSE",
+        "SKILL.md",
+        "references/page-guide.md",
+        "references/review-fields.md",
+        "scripts/common.py",
+        "scripts/measure.py",
+        "scripts/page.py",
+        "scripts/report.py",
+        "scripts/review.py",
+        "scripts/roblox.py",
+        "scripts/sheet.py"
+      ]
+    },
+    {
       "id": "trivia-shorts-maker",
       "name": "Trivia Shorts Maker",
       "category": "media",
